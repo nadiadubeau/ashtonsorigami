@@ -152,5 +152,16 @@
   "done": false,
   "by": "Nadia",
   "_rev": 175
+ },
+ {
+  "id": "mx6s6b09jz6p8",
+  "type": "Idea",
+  "text": "Changes order of things to do before shipping",
+  "screen": "#/order",
+  "at": 1796255547705,
+  "device": "Other",
+  "done": false,
+  "by": "Nadia",
+  "_rev": 176
  }
 ]
