@@ -10,6 +10,10 @@ _Screen #/dash · 2026-11-27 22:02 · Other · Nadia_
 Add recipient name to address step
 _Screen #/order · 2026-12-02 23:50 · Other · Nadia_
 
+## [Open] Idea (mx6s5d5nnj03x)
+Add as a step saying add origami to envelope
+_Screen #/order · 2026-12-02 23:51 · Other · Nadia_
+
 ## [Done] Idea (mwz4gkotn4yi5)
 Add a interested customer section so I can keep track of people who have expressed interest.
 _Screen #/dash · 2026-11-27 15:14 · Android · Nadia_
