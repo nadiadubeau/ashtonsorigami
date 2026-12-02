@@ -130,5 +130,16 @@
   "done": false,
   "by": "Nadia",
   "_rev": 155
+ },
+ {
+  "id": "mx6s4avy58697",
+  "type": "Idea",
+  "text": "Add recipient name to address step",
+  "screen": "#/order",
+  "at": 1796255454239,
+  "device": "Other",
+  "done": false,
+  "by": "Nadia",
+  "_rev": 174
  }
 ]
