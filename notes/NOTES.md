@@ -6,6 +6,10 @@ Open notes are listed first. When a version completes notes, list their ids in a
 Display time in Vancouver and time in Toronto to the left of “in Dropbox” in the top right corner
 _Screen #/dash · 2026-11-27 22:02 · Other · Nadia_
 
+## [Open] Idea (mx6s4avy58697)
+Add recipient name to address step
+_Screen #/order · 2026-12-02 23:50 · Other · Nadia_
+
 ## [Done] Idea (mwz4gkotn4yi5)
 Add a interested customer section so I can keep track of people who have expressed interest.
 _Screen #/dash · 2026-11-27 15:14 · Android · Nadia_
