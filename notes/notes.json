@@ -127,9 +127,9 @@
   "screen": "#/dash",
   "at": 1795816975431,
   "device": "Other",
-  "done": false,
+  "done": true,
   "by": "Nadia",
-  "_rev": 155
+  "_rev": 275
  },
  {
   "id": "mx6s4avy58697",
@@ -138,9 +138,9 @@
   "screen": "#/order",
   "at": 1796255454239,
   "device": "Other",
-  "done": false,
+  "done": true,
   "by": "Nadia",
-  "_rev": 174
+  "_rev": 276
  },
  {
   "id": "mx6s5d5nnj03x",
@@ -149,9 +149,9 @@
   "screen": "#/order",
   "at": 1796255503835,
   "device": "Other",
-  "done": false,
+  "done": true,
   "by": "Nadia",
-  "_rev": 175
+  "_rev": 277
  },
  {
   "id": "mx6s6b09jz6p8",
@@ -160,9 +160,9 @@
   "screen": "#/order",
   "at": 1796255547705,
   "device": "Other",
-  "done": false,
+  "done": true,
   "by": "Nadia",
-  "_rev": 176
+  "_rev": 278
  },
  {
   "id": "mx6sps5x62ner",
@@ -171,9 +171,9 @@
   "screen": "#/colours",
   "at": 1796256456405,
   "device": "Other",
-  "done": false,
+  "done": true,
   "by": "Nadia",
-  "_rev": 194
+  "_rev": 279
  },
  {
   "id": "mx6upml07dwjv",
@@ -182,9 +182,9 @@
   "screen": "#/orders",
   "at": 1796259808404,
   "device": "Other",
-  "done": false,
+  "done": true,
   "by": "Nadia",
-  "_rev": 195
+  "_rev": 280
  },
  {
   "id": "mx7iptjdczebi",
@@ -193,9 +193,9 @@
   "screen": "#/dash",
   "at": 1796300128202,
   "device": "Other",
-  "done": false,
+  "done": true,
   "by": "Nadia",
-  "_rev": 228
+  "_rev": 281
  },
  {
   "id": "mx7iruf2ah0jh",
@@ -204,9 +204,9 @@
   "screen": "#/order",
   "at": 1796300222654,
   "device": "Other",
-  "done": false,
+  "done": true,
   "by": "Nadia",
-  "_rev": 237
+  "_rev": 282
  },
  {
   "id": "mx7izafuj50ug",
@@ -215,9 +215,9 @@
   "screen": "#/dash",
   "at": 1796300570012,
   "device": "Other",
-  "done": false,
+  "done": true,
   "by": "Nadia",
-  "_rev": 250
+  "_rev": 283
  },
  {
   "id": "mx7izmoy8t4ln",
@@ -226,9 +226,9 @@
   "screen": "#/dash",
   "at": 1796300585890,
   "device": "Other",
-  "done": false,
+  "done": true,
   "by": "Nadia",
-  "_rev": 251
+  "_rev": 284
  },
  {
   "id": "mx7j1tu3so3de",
@@ -237,8 +237,19 @@
   "screen": "#/order",
   "at": 1796300688459,
   "device": "Other",
+  "done": true,
+  "by": "Nadia",
+  "_rev": 285
+ },
+ {
+  "id": "mx7jb8rcg7l7w",
+  "type": "Idea",
+  "text": "In paper colours when you tap the colour box, add a 4th colour selection option for patterns. Make sure one of the options is floral. Add a bunch of other patterns that you might find in origami that might be requested or popular",
+  "screen": "#/colours",
+  "at": 1796301127704,
+  "device": "Other",
   "done": false,
   "by": "Nadia",
-  "_rev": 260
+  "_rev": 299
  }
 ]
