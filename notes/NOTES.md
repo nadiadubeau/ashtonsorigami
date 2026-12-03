@@ -18,6 +18,10 @@ _Screen #/order · 2026-12-02 23:51 · Other · Nadia_
 Changes order of things to do before shipping
 _Screen #/order · 2026-12-02 23:52 · Other · Nadia_
 
+## [Open] Idea (mx6sps5x62ner)
+Safeguard for deleting colour lines
+_Screen #/colours · 2026-12-03 00:07 · Other · Nadia_
+
 ## [Done] Idea (mwz4gkotn4yi5)
 Add a interested customer section so I can keep track of people who have expressed interest.
 _Screen #/dash · 2026-11-27 15:14 · Android · Nadia_
