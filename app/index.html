@@ -196,6 +196,7 @@ body.phone header nav button{border-bottom:0!important;border-top:6px solid var(
 .clocks{display:flex;flex-direction:column;align-items:flex-end;color:#fff;font-size:12px;line-height:1.3;white-space:nowrap;flex:none}
 .clocks i{font-style:normal;opacity:.8}.clocks .short{display:none}
 body.phone .clocks{font-size:11px}body.phone .clocks .long{display:none}body.phone .clocks .short{display:inline}
+.backbtn{margin-bottom:6px}
 </style>
 </head>
 <body class="phone">
@@ -233,7 +234,7 @@ const total=o=>(cents(subtotal(o))+cents(o.shipping))/100;
 const unpriced=o=>o.lines.some(l=>l.price===""||l.price==null);
 
 /* ---------- packing checklist and shipping ---------- */
-const PACK=[["photo","Photos taken and sent to Nadia"],["orig","Origami put in envelope"],["card","Piece of cardboard put in envelope"],["note","Thank you note put in envelope"],["seal","Envelope sealed"],["env","Recipient name and address written on envelope"],["ret","Return address written on envelope"],["stamp","Postage stamp attached"]];
+const PACK=[["photo","Photos taken and sent to Nadia"],["env","Recipient name and address written on envelope"],["ret","Return address written on envelope"],["card","Piece of cardboard put in envelope"],["note","Thank you note put in envelope"],["orig","Origami put in envelope"],["seal","Envelope sealed"],["stamp","Postage stamp attached"]];
 /* each item made gets its own tick: checks["<line id>#<n>"]; an older whole-line tick (checks["<line id>"]) counts as all made */
 const units=l=>Array.from({length:Math.max(1,+l.qty||1)},(_,i)=>l.id+"#"+(i+1));
 const unitDone=(o,l,k)=>!!(o.checks[l.id]||o.checks[k]);
@@ -284,6 +285,9 @@ function addrFields(a){
   <div><label>Country</label><input data-a="country" list="countries" value="${esc(a.country)}"><datalist id="countries"><option>Canada</option><option>United States</option></datalist></div></div>
   ${a.postal&&can&&!postalOK(a.postal)?'<div class="warn" id="pcwarn">That postal code doesn’t look right (A1A 1A1).</div>':'<div class="warn" id="pcwarn"></div>'}`;
 }
+const mailTo=o=>((o.recipient||o.customer||"").trim()+"\n"+(o.address||"")).trim();
+const STARTER_COLOURS=[["Red","#d62f2a"],["Orange","#f28c28"],["Yellow","#f6d13a"],["Green","#3aa655"],["Teal","#2a9d8f"],["Light blue","#6cb4e8"],["Navy","#22366b"],["Purple","#8a63b8"],["Pink","#f49ac1"],["White","#ffffff"],["Black","#222222"],["Gold","#d4af37"],["Silver","#c0c0c0"]];
+const missingStarters=()=>STARTER_COLOURS.filter(([n])=>!db.colours.some(c=>(c.name||"").trim().toLowerCase()===n.toLowerCase()));
 const shipLabel=o=>o.shipName?"Shipping ("+o.shipName+")":"Shipping";
 /* ---------- server sync ---------- */
 const COLLS=["orders","products","notes","leads","costs","ideas"], DOCS=["settings","colours"];
@@ -413,7 +417,7 @@ function historyBox(r){
 }
 
 let leadFilter="active";
-let route=location.hash.slice(2)||"dash", filter="open", search="", draft=null, draftKey="";
+let route="dash", filter="open", search="", draft=null, draftKey="";
 
 /* ---------- routing ---------- */
 function go(r){if(r==="settings")admin=null;route=r;try{location.hash="/"+r}catch(e){}render();scrollTo(0,0)}
@@ -460,7 +464,8 @@ const views={
   },
   order(id){
     const o=db.orders.find(x=>x.id===id); if(!o)return `<div class="card">Order not found.</div>`;
-    return `<div class="row between"><h1>Order #${pad(o.number)}</h1>${badge(o.status)}</div>
+    return `<button class="btn sm backbtn" data-go="orders">← Back to orders</button>
+    <div class="row between"><h1>Order #${pad(o.number)}</h1>${badge(o.status)}</div>
     <div class="split"><div>
     <div class="card"><div class="steps">${STATES.map((s,i)=>`<div class="step ${i<=o.status?"done":""} ${i===o.status?"now":""}"><i></i>${s}</div>`).join("")}</div>
     ${o.status<4?`<button class="btn pri wide" data-act="advance" ${o.status===2&&left(o)?"disabled":""}>${NEXT[o.status]} →</button>${o.status===2&&left(o)?`<div class="warn" style="margin-top:8px;text-align:center">Check off ${left(o)} more item${left(o)===1?"":"s"} first</div>`:""}`:`<div class="mute">Shipped ${o.stamps[4]?when(o.stamps[4]):""}${o.tracking?" · Tracking: "+esc(o.tracking):""}</div>`}
@@ -559,6 +564,7 @@ ${o.address?esc(o.address):'<span class="mute">No address yet</span>'}</div></di
     return `<h1>Paper colours</h1><div class="subtabs"><button class="" data-go="products">Products</button><button class="on" data-go="colours">Paper colours</button><button class="" data-go="ideas">Ideas</button></div>
     <div class="card"><div class="mute" style="margin-bottom:10px">These show as choices on every order item. “Multi-colour” is always offered too. Tap a swatch to pick a colour, or tap 📷 to take a photo of the paper or choose one from your phone. Removing a colour doesn’t change existing orders.</div>
     ${db.colours.map((c,i)=>`<div class="colrow"><div class="swbox" style="background:${c.img?`url('${c.img}')`:esc(c.hex)}">${c.img?"":`<input type="color" aria-label="Pick colour" data-col="${i}" data-k="hex" value="${esc(c.hex)}">`}</div><input aria-label="Colour name" placeholder="Colour name" data-col="${i}" data-k="name" value="${esc(c.name)}"><label class="btn sm photobtn" style="margin:0;display:flex;align-items:center" title="Take a photo or choose one">📷<input type="file" accept="image/*" data-colphoto="${i}"></label><button class="btn sm" data-act="rmcol" data-v="${i}">✕</button>${c.img?`<div class="sub"><span class="mute">Using photo</span><button class="btn sm" data-act="rmcolphoto" data-v="${i}">Use colour picker instead</button></div>`:""}</div>`).join("")||'<div class="mute">No colours yet.</div>'}
+    ${missingStarters().length?`<div style="margin:0 0 10px"><div class="mute" style="margin-bottom:6px">Restore a removed colour:</div><div class="colpick">${missingStarters().map(([n,h])=>`<button type="button" data-act="restorecol" data-v="${esc(n)}"><i class="sw" style="background:${h}"></i>＋ ${esc(n)}</button>`).join("")}</div></div>`:""}
     <button class="btn pri" data-act="addcol">＋ Add paper colour</button></div>`;
   },
   settings(){
@@ -620,7 +626,7 @@ function checklist(o){
   return `<div class="card"><b>Production checklist</b><div class="mute">${done} of ${all} done</div><div class="progress"><i style="width:${done/all*100}%"></i></div>
   <h2>Items to make</h2><button class="tap makebtn ${il?"":"done"}" data-act="makelist"><span class="mk">${il?"✂":"✓"}</span><span style="flex:1"><b>${il?`${ia-il} of ${ia} made`:"Completed"}</b><div class="mute">${il?"Tap to tick off each item as you make it":"All "+ia+" item"+(ia===1?"":"s")+" made · tap to see"}</div></span><span class="mute">›</span></button>
   <h2>Photos</h2>${box("photo","Photos taken and sent to Nadia")}
-  <h2>Envelope</h2>${PACK.filter(p=>p[0]!=="photo").map(([k,t])=>{const extra=k==="env"?((o.recipient||o.customer||"")+"\n"+(o.address||"No address on this order yet")).trim():k==="ret"?ret||"Add your return address in Settings":"";return box(k,esc(t)+(extra?`<div class="mute" style="white-space:pre-wrap">${esc(extra)}</div>`:""))}).join("")}</div>`;
+  <h2>Envelope</h2>${PACK.filter(p=>p[0]!=="photo").map(([k,t])=>{const extra=k==="env"?(o.address?mailTo(o):(o.recipient||o.customer||"")+"\nNo address on this order yet"):k==="ret"?ret||"Add your return address in Settings":"";return box(k,esc(t)+(extra?`<div class="mute" style="white-space:pre-wrap">${esc(extra)}</div>`:""))}).join("")}</div>`;
 }
 function leadCard(l){
   const due=l.follow&&l.follow<=today()&&["New","Contacted"].includes(l.status);
@@ -736,7 +742,7 @@ const acts={
     run();
   },
   back(){const o=current();change(o,"Moved back to "+STATES[o.status-1],()=>{delete o.stamps[o.status];o.status--})},
-  copyorder(){const o=current();copy(`Order #${pad(o.number)} for ${o.customer}\n`+o.lines.map(l=>`${l.qty} x ${l.name}${colText(l)?" - "+colText(l):""}${l.desc?" ("+l.desc+")":""} - ${l.price===""?"to be quoted":money(lineTotal(l))}`).join("\n")+`\n${shipLabel(o)}: ${money(o.shipping)}\nTotal: ${money(total(o))}`)},
+  copyorder(){const o=current();copy(`Order #${pad(o.number)} for ${o.customer}\n`+(o.address?`Ship to:\n${mailTo(o)}\n\n`:"")+o.lines.map(l=>`${l.qty} x ${l.name}${colText(l)?" - "+colText(l):""}${l.desc?" ("+l.desc+")":""} - ${l.price===""?"to be quoted":money(lineTotal(l))}`).join("\n")+`\n${shipLabel(o)}: ${money(o.shipping)}\nTotal: ${money(total(o))}`)},
   delorder(){const o=current();ask(`<b>Delete order #${pad(o.number)}?</b><div class="mute">This can’t be undone.</div>`,"Delete",()=>{db.orders=db.orders.filter(x=>x!==o);go("orders")})},
   makelist(){makeDialog(current())},
   addprice(i){
@@ -748,6 +754,11 @@ const acts={
     $("#quote").focus();
   },
   togglecol(i,el){const l=draft.lines[+i],n=el.dataset.col,k=l.colours.indexOf(n);k<0?l.colours.push(n):l.colours.splice(k,1);render()},
+  restorecol(n){
+    const s=STARTER_COLOURS.find(x=>x[0]===n);if(!s)return;
+    const at=STARTER_COLOURS.slice(0,STARTER_COLOURS.indexOf(s)).reduce((a,[m])=>{const i=db.colours.findIndex(c=>(c.name||"").trim().toLowerCase()===m.toLowerCase());return i>=0?i+1:a},0);
+    db.colours.splice(at,0,{id:uid(),name:s[0],hex:s[1]});render();toast(s[0]+" restored");
+  },
   addcol(){db.colours.push({id:uid(),name:"",hex:"#cccccc"});render();const x=document.querySelectorAll("[data-col][data-k=name]");x[x.length-1].focus()},
   rmcolphoto(i){delete db.colours[+i].img;render()},
   rmcol(i){
@@ -994,6 +1005,7 @@ async function boot(){
     if(m.setup)return showSetup();
     if(!m.user)return showLogin(m.appName);
     me=m.user;const d=await api("/api/data");loadAll(d);status=d.status;version=d.version;
+    try{history.replaceState(null,"","#/dash")}catch(e){}
     render();setInterval(poll,15000);
   }catch(e){$("#app").innerHTML=`<div class="card"><b>Can’t reach the app right now.</b><div class="mute">${esc(e.message)}</div><button class="btn" onclick="location.reload()">Try again</button></div>`}
 }
