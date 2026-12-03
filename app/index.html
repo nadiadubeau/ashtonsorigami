@@ -191,12 +191,18 @@ body.phone header nav button{border-bottom:0!important;border-top:6px solid var(
 
 /* ---------- ideas ---------- */
 .orow .thumb{width:52px;height:52px}
+
+/* ---------- clocks ---------- */
+.clocks{display:flex;flex-direction:column;align-items:flex-end;color:#fff;font-size:12px;line-height:1.3;white-space:nowrap;flex:none}
+.clocks i{font-style:normal;opacity:.8}.clocks .short{display:none}
+body.phone .clocks{font-size:11px}body.phone .clocks .long{display:none}body.phone .clocks .short{display:inline}
 </style>
 </head>
 <body class="phone">
 <header>
   <div class="bar">
     <div class="brand"><span class="logo"><svg viewBox="0 0 122 98" aria-hidden="true"><polygon points="58,64 90,14 84,66" fill="#f6a5b8" stroke="#f6a5b8" stroke-width=".6" stroke-linejoin="round"/><polygon points="72,64 118,26 90,76" fill="#2a9d8f" stroke="#2a9d8f" stroke-width=".6" stroke-linejoin="round"/><polygon points="72,64 118,26 82,60" fill="#52c2b2" stroke="#52c2b2" stroke-width=".6" stroke-linejoin="round"/><polygon points="48,66 20,24 34,74" fill="#3d5a99" stroke="#3d5a99" stroke-width=".6" stroke-linejoin="round"/><polygon points="48,66 20,24 40,60" fill="#5b7cc4" stroke="#5b7cc4" stroke-width=".6" stroke-linejoin="round"/><polygon points="20,24 4,40 25,32" fill="#f4b942" stroke="#f4b942" stroke-width=".6" stroke-linejoin="round"/><polygon points="34,74 60,58 90,76 60,92" fill="#c8362f" stroke="#c8362f" stroke-width=".6" stroke-linejoin="round"/><polygon points="34,74 60,70 60,92" fill="#a82a28" stroke="#a82a28" stroke-width=".6" stroke-linejoin="round"/><polygon points="40,68 46,6 62,70" fill="#ee5a46" stroke="#ee5a46" stroke-width=".6" stroke-linejoin="round"/><polygon points="46,6 78,72 62,70" fill="#f78d5c" stroke="#f78d5c" stroke-width=".6" stroke-linejoin="round"/></svg></span><span id="brandname"></span></div>
+    <span class="clocks" id="clocks"></span>
     <span class="pill" id="saved"></span>
     <button class="btn sm" data-act="note">✎ Note</button>
   </div>
@@ -227,7 +233,7 @@ const total=o=>(cents(subtotal(o))+cents(o.shipping))/100;
 const unpriced=o=>o.lines.some(l=>l.price===""||l.price==null);
 
 /* ---------- packing checklist and shipping ---------- */
-const PACK=[["photo","Photos taken and sent to Nadia"],["env","Address written on envelope"],["ret","Return address written on envelope"],["card","Piece of cardboard put in envelope"],["stamp","Postage stamp attached"],["note","Thank you note put in envelope"]];
+const PACK=[["photo","Photos taken and sent to Nadia"],["orig","Origami put in envelope"],["card","Piece of cardboard put in envelope"],["note","Thank you note put in envelope"],["seal","Envelope sealed"],["env","Recipient name and address written on envelope"],["ret","Return address written on envelope"],["stamp","Postage stamp attached"]];
 /* each item made gets its own tick: checks["<line id>#<n>"]; an older whole-line tick (checks["<line id>"]) counts as all made */
 const units=l=>Array.from({length:Math.max(1,+l.qty||1)},(_,i)=>l.id+"#"+(i+1));
 const unitDone=(o,l,k)=>!!(o.checks[l.id]||o.checks[k]);
@@ -269,6 +275,7 @@ function parseAddr(s){
 function addrFields(a){
   const can=isCanada(a);
   return `<div class="fieldhead" style="margin-top:14px">Shipping address</div>
+  <label>Recipient name</label><input data-f="recipient" autocomplete="off" placeholder="${esc((draft&&draft.customer)||"Same as the customer")}" value="${esc((draft&&draft.recipient)||"")}">
   <label>Street address</label><input data-a="line1" autocomplete="off" placeholder="123 Main St" value="${esc(a.line1)}">
   <label>Apartment, unit, PO box (optional)</label><input data-a="line2" autocomplete="off" value="${esc(a.line2)}">
   <div class="two"><div><label>City / town</label><input data-a="city" value="${esc(a.city)}"></div>
@@ -459,7 +466,8 @@ const views={
     ${o.status<4?`<button class="btn pri wide" data-act="advance" ${o.status===2&&left(o)?"disabled":""}>${NEXT[o.status]} →</button>${o.status===2&&left(o)?`<div class="warn" style="margin-top:8px;text-align:center">Check off ${left(o)} more item${left(o)===1?"":"s"} first</div>`:""}`:`<div class="mute">Shipped ${o.stamps[4]?when(o.stamps[4]):""}${o.tracking?" · Tracking: "+esc(o.tracking):""}</div>`}
     ${o.status>0?`<button class="btn sm" style="margin-top:8px" data-act="back">← Move back to “${STATES[o.status-1]}”</button>`:""}</div>
     <div class="card"><b>${esc(o.customer)}</b><div class="mute">${esc(o.contact)}</div><div class="mute">${o.due?"Due "+day(o.due):"No due date"}</div>
-    <div class="fieldhead">Shipping address</div><div style="white-space:pre-wrap">${o.address?esc(o.address):'<span class="mute">No address yet</span>'}</div></div>
+    <div class="fieldhead">Shipping address</div><div style="white-space:pre-wrap"><b>${esc(o.recipient||o.customer)}</b>
+${o.address?esc(o.address):'<span class="mute">No address yet</span>'}</div></div>
     ${o.notes?`<div class="card" style="white-space:pre-wrap">${esc(o.notes)}</div>`:""}
     </div><div>
     ${o.status===2?checklist(o):""}
@@ -612,7 +620,7 @@ function checklist(o){
   return `<div class="card"><b>Production checklist</b><div class="mute">${done} of ${all} done</div><div class="progress"><i style="width:${done/all*100}%"></i></div>
   <h2>Items to make</h2><button class="tap makebtn ${il?"":"done"}" data-act="makelist"><span class="mk">${il?"✂":"✓"}</span><span style="flex:1"><b>${il?`${ia-il} of ${ia} made`:"Completed"}</b><div class="mute">${il?"Tap to tick off each item as you make it":"All "+ia+" item"+(ia===1?"":"s")+" made · tap to see"}</div></span><span class="mute">›</span></button>
   <h2>Photos</h2>${box("photo","Photos taken and sent to Nadia")}
-  <h2>Envelope</h2>${PACK.filter(p=>p[0]!=="photo").map(([k,t])=>{const extra=k==="env"?o.address||"No address on this order yet":k==="ret"?ret||"Add your return address in Settings":"";return box(k,esc(t)+(extra?`<div class="mute" style="white-space:pre-wrap">${esc(extra)}</div>`:""))}).join("")}</div>`;
+  <h2>Envelope</h2>${PACK.filter(p=>p[0]!=="photo").map(([k,t])=>{const extra=k==="env"?((o.recipient||o.customer||"")+"\n"+(o.address||"No address on this order yet")).trim():k==="ret"?ret||"Add your return address in Settings":"";return box(k,esc(t)+(extra?`<div class="mute" style="white-space:pre-wrap">${esc(extra)}</div>`:""))}).join("")}</div>`;
 }
 function leadCard(l){
   const due=l.follow&&l.follow<=today()&&["New","Contacted"].includes(l.status);
@@ -742,7 +750,11 @@ const acts={
   togglecol(i,el){const l=draft.lines[+i],n=el.dataset.col,k=l.colours.indexOf(n);k<0?l.colours.push(n):l.colours.splice(k,1);render()},
   addcol(){db.colours.push({id:uid(),name:"",hex:"#cccccc"});render();const x=document.querySelectorAll("[data-col][data-k=name]");x[x.length-1].focus()},
   rmcolphoto(i){delete db.colours[+i].img;render()},
-  rmcol(i){db.colours.splice(+i,1);render()},
+  rmcol(i){
+    const c=db.colours[+i], name=(c.name||"").trim()||"this colour";
+    const used=db.orders.filter(o=>o.lines.some(l=>(l.colours||[]).includes(c.name))).length;
+    ask(`<b>Remove ${esc(name)} from your paper colours?</b><div class="mute" style="margin-top:6px">${used?`${used} order${used===1?" uses":"s use"} it. Those orders keep it; it just won’t be offered on new orders.`:"No orders use it."}</div>`,"Remove",()=>{db.colours.splice(db.colours.indexOf(c),1);render();toast(name+" removed")});
+  },
   addrate(){db.settings.rates.push({id:uid(),name:"",price:0});render()},
   rmrate(i){db.settings.rates.splice(+i,1);render()},
   addcustom(){draft.lines.push({id:uid(),pid:"",name:"",desc:"",price:"",qty:1,colours:[]});render()},
@@ -985,6 +997,12 @@ async function boot(){
     render();setInterval(poll,15000);
   }catch(e){$("#app").innerHTML=`<div class="card"><b>Can’t reach the app right now.</b><div class="mute">${esc(e.message)}</div><button class="btn" onclick="location.reload()">Try again</button></div>`}
 }
+function tickClocks(){
+  const el=$("#clocks");if(!el)return;
+  const t=z=>new Date().toLocaleTimeString("en-CA",{timeZone:z,hour:"numeric",minute:"2-digit"}).replace(/\s?([ap])\.?m\.?/i,(m,x)=>" "+x.toUpperCase()+"M");
+  el.innerHTML=`<span><i class="long">Vancouver</i><i class="short">Van</i> <b>${t("America/Vancouver")}</b></span><span><i class="long">Toronto</i><i class="short">Tor</i> <b>${t("America/Toronto")}</b></span>`;
+}
+tickClocks();setInterval(tickClocks,20000);
 boot();
 </script>
 </body>

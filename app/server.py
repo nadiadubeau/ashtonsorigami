@@ -439,7 +439,7 @@ def dropbox_sync():
             st = o.get("stamps", {})
             fmt = lambda t: time.strftime("%Y-%m-%d", time.localtime(t / 1000)) if t else ""
             rows.append(["%04d" % (o.get("number") or 0), STATES[o.get("status", 0)], o.get("customer"), o.get("contact"),
-                         o.get("address"), o.get("due"), items, money(o.get("shipping")), order_total(o),
+                         ((o.get("recipient") or o.get("customer") or "") + "\n" + (o.get("address") or "")).strip(), o.get("due"), items, money(o.get("shipping")), order_total(o),
                          "Yes" if o.get("paid") else "No", o.get("tracking"), fmt(o.get("created")), fmt(st.get("4"))])
         dbx_upload(folder + "/Orders.csv", csv_bytes(rows))
         prods = list(snap["records"]["products"].values())
