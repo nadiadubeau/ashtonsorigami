@@ -34,6 +34,21 @@ _Screen #/dash · 2026-12-03 12:15 · Other · Nadia_
 When you are in an order, have a “back to orders” button
 _Screen #/order · 2026-12-03 12:17 · Other · Nadia_
 
+## [Open] Idea (mx7izafuj50ug)
+Order for envelope step:
+Recipient name 
+Return address
+Cardboard
+Thank you note
+Origami
+Seal envelope
+Stamp
+_Screen #/dash · 2026-12-03 12:22 · Other · Nadia_
+
+## [Open] Idea (mx7izmoy8t4ln)
+Restore the colour red to the colours section
+_Screen #/dash · 2026-12-03 12:23 · Other · Nadia_
+
 ## [Done] Idea (mwz4gkotn4yi5)
 Add a interested customer section so I can keep track of people who have expressed interest.
 _Screen #/dash · 2026-11-27 15:14 · Android · Nadia_
