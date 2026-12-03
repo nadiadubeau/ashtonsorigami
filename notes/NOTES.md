@@ -49,6 +49,10 @@ _Screen #/dash · 2026-12-03 12:22 · Other · Nadia_
 Restore the colour red to the colours section
 _Screen #/dash · 2026-12-03 12:23 · Other · Nadia_
 
+## [Open] Idea (mx7j1tu3so3de)
+In the Envelope step - have the persons name first then the address. This is being sent to a person, not just an address so the full address must include the persons name.
+_Screen #/order · 2026-12-03 12:24 · Other · Nadia_
+
 ## [Done] Idea (mwz4gkotn4yi5)
 Add a interested customer section so I can keep track of people who have expressed interest.
 _Screen #/dash · 2026-11-27 15:14 · Android · Nadia_
