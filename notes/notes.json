@@ -229,5 +229,16 @@
   "done": false,
   "by": "Nadia",
   "_rev": 251
+ },
+ {
+  "id": "mx7j1tu3so3de",
+  "type": "Idea",
+  "text": "In the Envelope step - have the persons name first then the address. This is being sent to a person, not just an address so the full address must include the persons name.",
+  "screen": "#/order",
+  "at": 1796300688459,
+  "device": "Other",
+  "done": false,
+  "by": "Nadia",
+  "_rev": 260
  }
 ]
