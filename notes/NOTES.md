@@ -26,6 +26,10 @@ _Screen #/colours · 2026-12-03 00:07 · Other · Nadia_
 Seal envelope (add to checklist)
 _Screen #/orders · 2026-12-03 01:03 · Other · Nadia_
 
+## [Open] Idea (mx7iptjdczebi)
+When I open the app, it should be on dashboard
+_Screen #/dash · 2026-12-03 12:15 · Other · Nadia_
+
 ## [Done] Idea (mwz4gkotn4yi5)
 Add a interested customer section so I can keep track of people who have expressed interest.
 _Screen #/dash · 2026-11-27 15:14 · Android · Nadia_
