@@ -2,56 +2,9 @@
 
 Open notes are listed first. When a version completes notes, list their ids in app/completed-notes.json.
 
-## [Open] Idea (mwzj26h3ywbb1)
-Display time in Vancouver and time in Toronto to the left of “in Dropbox” in the top right corner
-_Screen #/dash · 2026-11-27 22:02 · Other · Nadia_
-
-## [Open] Idea (mx6s4avy58697)
-Add recipient name to address step
-_Screen #/order · 2026-12-02 23:50 · Other · Nadia_
-
-## [Open] Idea (mx6s5d5nnj03x)
-Add as a step saying add origami to envelope
-_Screen #/order · 2026-12-02 23:51 · Other · Nadia_
-
-## [Open] Idea (mx6s6b09jz6p8)
-Changes order of things to do before shipping
-_Screen #/order · 2026-12-02 23:52 · Other · Nadia_
-
-## [Open] Idea (mx6sps5x62ner)
-Safeguard for deleting colour lines
-_Screen #/colours · 2026-12-03 00:07 · Other · Nadia_
-
-## [Open] Idea (mx6upml07dwjv)
-Seal envelope (add to checklist)
-_Screen #/orders · 2026-12-03 01:03 · Other · Nadia_
-
-## [Open] Idea (mx7iptjdczebi)
-When I open the app, it should be on dashboard
-_Screen #/dash · 2026-12-03 12:15 · Other · Nadia_
-
-## [Open] Idea (mx7iruf2ah0jh)
-When you are in an order, have a “back to orders” button
-_Screen #/order · 2026-12-03 12:17 · Other · Nadia_
-
-## [Open] Idea (mx7izafuj50ug)
-Order for envelope step:
-Recipient name 
-Return address
-Cardboard
-Thank you note
-Origami
-Seal envelope
-Stamp
-_Screen #/dash · 2026-12-03 12:22 · Other · Nadia_
-
-## [Open] Idea (mx7izmoy8t4ln)
-Restore the colour red to the colours section
-_Screen #/dash · 2026-12-03 12:23 · Other · Nadia_
-
-## [Open] Idea (mx7j1tu3so3de)
-In the Envelope step - have the persons name first then the address. This is being sent to a person, not just an address so the full address must include the persons name.
-_Screen #/order · 2026-12-03 12:24 · Other · Nadia_
+## [Open] Idea (mx7jb8rcg7l7w)
+In paper colours when you tap the colour box, add a 4th colour selection option for patterns. Make sure one of the options is floral. Add a bunch of other patterns that you might find in origami that might be requested or popular
+_Screen #/colours · 2026-12-03 12:32 · Other · Nadia_
 
 ## [Done] Idea (mwz4gkotn4yi5)
 Add a interested customer section so I can keep track of people who have expressed interest.
@@ -96,3 +49,54 @@ _Screen #/new · 2026-11-27 15:53 · Other · Nadia_
 ## [Done] Change (mwz5w8npx9rbx)
 Make an ideas section in the app to list future product ideas
 _Screen #/dash · 2026-11-27 15:54 · Other · Nadia_
+
+## [Done] Idea (mwzj26h3ywbb1)
+Display time in Vancouver and time in Toronto to the left of “in Dropbox” in the top right corner
+_Screen #/dash · 2026-11-27 22:02 · Other · Nadia_
+
+## [Done] Idea (mx6s4avy58697)
+Add recipient name to address step
+_Screen #/order · 2026-12-02 23:50 · Other · Nadia_
+
+## [Done] Idea (mx6s5d5nnj03x)
+Add as a step saying add origami to envelope
+_Screen #/order · 2026-12-02 23:51 · Other · Nadia_
+
+## [Done] Idea (mx6s6b09jz6p8)
+Changes order of things to do before shipping
+_Screen #/order · 2026-12-02 23:52 · Other · Nadia_
+
+## [Done] Idea (mx6sps5x62ner)
+Safeguard for deleting colour lines
+_Screen #/colours · 2026-12-03 00:07 · Other · Nadia_
+
+## [Done] Idea (mx6upml07dwjv)
+Seal envelope (add to checklist)
+_Screen #/orders · 2026-12-03 01:03 · Other · Nadia_
+
+## [Done] Idea (mx7iptjdczebi)
+When I open the app, it should be on dashboard
+_Screen #/dash · 2026-12-03 12:15 · Other · Nadia_
+
+## [Done] Idea (mx7iruf2ah0jh)
+When you are in an order, have a “back to orders” button
+_Screen #/order · 2026-12-03 12:17 · Other · Nadia_
+
+## [Done] Idea (mx7izafuj50ug)
+Order for envelope step:
+Recipient name 
+Return address
+Cardboard
+Thank you note
+Origami
+Seal envelope
+Stamp
+_Screen #/dash · 2026-12-03 12:22 · Other · Nadia_
+
+## [Done] Idea (mx7izmoy8t4ln)
+Restore the colour red to the colours section
+_Screen #/dash · 2026-12-03 12:23 · Other · Nadia_
+
+## [Done] Idea (mx7j1tu3so3de)
+In the Envelope step - have the persons name first then the address. This is being sent to a person, not just an address so the full address must include the persons name.
+_Screen #/order · 2026-12-03 12:24 · Other · Nadia_
