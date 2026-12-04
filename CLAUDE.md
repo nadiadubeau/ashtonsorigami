@@ -17,3 +17,6 @@ Nadia is not a programmer: explain simply, one step at a time.
   (add new record types with defaults, never rename fields).
 - Don't touch Listing Book or other apps on the VM.
 - Never commit passwords or tokens.
+- Phone notifications (Web Push, plain Python in server.py, from the web-push-notifications skill): data/push.json holds the
+  VAPID private key and data/notices.json the Notifications page; both are private (0600) and never served or backed up.
+  Test with the skill's scripts/fake_push.py and APP_PUSH_ANY=1, AO_NOTIFY_EVERY, AO_GATHER on a copy, never the live data.

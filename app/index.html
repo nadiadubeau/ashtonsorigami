@@ -8,6 +8,8 @@
 <meta name="apple-mobile-web-app-title" content="Origami">
 <meta name="theme-color" content="#22366b">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Ashton's Origami</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20140%20140%22%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2270%22%20r%3D%2270%22%20fill%3D%22%23fff8ec%22/%3E%3Cg%20transform%3D%22translate%289%2021%29%22%3E%3Cpolygon%20points%3D%2258%2C64%2090%2C14%2084%2C66%22%20fill%3D%22%23f6a5b8%22%20stroke%3D%22%23f6a5b8%22%20stroke-width%3D%22.6%22%20stroke-linejoin%3D%22round%22/%3E%3Cpolygon%20points%3D%2272%2C64%20118%2C26%2090%2C76%22%20fill%3D%22%232a9d8f%22%20stroke%3D%22%232a9d8f%22%20stroke-width%3D%22.6%22%20stroke-linejoin%3D%22round%22/%3E%3Cpolygon%20points%3D%2272%2C64%20118%2C26%2082%2C60%22%20fill%3D%22%2352c2b2%22%20stroke%3D%22%2352c2b2%22%20stroke-width%3D%22.6%22%20stroke-linejoin%3D%22round%22/%3E%3Cpolygon%20points%3D%2248%2C66%2020%2C24%2034%2C74%22%20fill%3D%22%233d5a99%22%20stroke%3D%22%233d5a99%22%20stroke-width%3D%22.6%22%20stroke-linejoin%3D%22round%22/%3E%3Cpolygon%20points%3D%2248%2C66%2020%2C24%2040%2C60%22%20fill%3D%22%235b7cc4%22%20stroke%3D%22%235b7cc4%22%20stroke-width%3D%22.6%22%20stroke-linejoin%3D%22round%22/%3E%3Cpolygon%20points%3D%2220%2C24%204%2C40%2025%2C32%22%20fill%3D%22%23f4b942%22%20stroke%3D%22%23f4b942%22%20stroke-width%3D%22.6%22%20stroke-linejoin%3D%22round%22/%3E%3Cpolygon%20points%3D%2234%2C74%2060%2C58%2090%2C76%2060%2C92%22%20fill%3D%22%23c8362f%22%20stroke%3D%22%23c8362f%22%20stroke-width%3D%22.6%22%20stroke-linejoin%3D%22round%22/%3E%3Cpolygon%20points%3D%2234%2C74%2060%2C70%2060%2C92%22%20fill%3D%22%23a82a28%22%20stroke%3D%22%23a82a28%22%20stroke-width%3D%22.6%22%20stroke-linejoin%3D%22round%22/%3E%3Cpolygon%20points%3D%2240%2C68%2046%2C6%2062%2C70%22%20fill%3D%22%23ee5a46%22%20stroke%3D%22%23ee5a46%22%20stroke-width%3D%22.6%22%20stroke-linejoin%3D%22round%22/%3E%3Cpolygon%20points%3D%2246%2C6%2078%2C72%2062%2C70%22%20fill%3D%22%23f78d5c%22%20stroke%3D%22%23f78d5c%22%20stroke-width%3D%22.6%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
 <style>
@@ -211,6 +213,24 @@ button.swbox{border:1px solid #c9c5bc;cursor:pointer;padding:0}
 .sw.pat{background-size:11px auto!important}
 .swmenu .btn{border:2px solid #d9c7a8;border-radius:5px 14px 5px 14px;background:#fffdf9;font-weight:600;padding:10px}
 #patbg,#patfg,.swmenu input[type=color]{height:46px;padding:3px;cursor:pointer}
+
+/* ---------- notifications ---------- */
+header .bell{position:relative;background:#fff8ec!important;border-color:#fff8ec!important;padding:6px 10px}
+#bellBadge:not(:empty){position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#c8362f;color:#fff;font-size:11px;line-height:19px;font-weight:700}
+.nth{font-size:16px;margin:16px 0 2px;color:var(--indigo)}
+.ntnote{background:#fdf0d5;border-radius:10px;padding:10px 12px}.ntnote ol{margin:6px 0 0 18px;padding:0}
+.ntday{font-weight:700;color:var(--mute);font-size:13px;margin:14px 0 4px}
+.ntitem{padding:0!important;overflow:hidden}
+.ntitem .nthead{all:unset;box-sizing:border-box;display:flex;gap:10px;width:100%;padding:12px 14px;cursor:pointer;align-items:flex-start}
+.ntitem .dot{width:9px;height:9px;border-radius:50%;background:#c8362f;margin-top:6px;flex:none;visibility:hidden}
+.ntitem.unread .dot{visibility:visible}.ntitem.unread .nttitle{font-weight:700}
+.ntitem .ntbody{color:var(--mute);font-size:14px;margin-top:2px}
+.ntitem .ntwhen{margin-left:auto;color:var(--mute);font-size:13px;white-space:nowrap}
+.ntitem .ntdetail{padding:0 14px 12px 33px}.ntitem .ntdetail ul{margin:0;padding:0;list-style:none}
+.ntitem .ntdetail li{padding:7px 0;border-top:1px solid var(--line);font-size:15px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.ntitem .ntdetail li.sub{padding:1px 0 1px 14px;border-top:0;font-size:14px}
+.ntitem.focus{box-shadow:0 0 0 2px var(--indigo)}
+.ntchk input:checked+.txt{color:var(--ink)!important;text-decoration:none!important}
 </style>
 </head>
 <body class="phone">
@@ -219,6 +239,7 @@ button.swbox{border:1px solid #c9c5bc;cursor:pointer;padding:0}
     <div class="brand"><span class="logo"><svg viewBox="0 0 122 98" aria-hidden="true"><polygon points="58,64 90,14 84,66" fill="#f6a5b8" stroke="#f6a5b8" stroke-width=".6" stroke-linejoin="round"/><polygon points="72,64 118,26 90,76" fill="#2a9d8f" stroke="#2a9d8f" stroke-width=".6" stroke-linejoin="round"/><polygon points="72,64 118,26 82,60" fill="#52c2b2" stroke="#52c2b2" stroke-width=".6" stroke-linejoin="round"/><polygon points="48,66 20,24 34,74" fill="#3d5a99" stroke="#3d5a99" stroke-width=".6" stroke-linejoin="round"/><polygon points="48,66 20,24 40,60" fill="#5b7cc4" stroke="#5b7cc4" stroke-width=".6" stroke-linejoin="round"/><polygon points="20,24 4,40 25,32" fill="#f4b942" stroke="#f4b942" stroke-width=".6" stroke-linejoin="round"/><polygon points="34,74 60,58 90,76 60,92" fill="#c8362f" stroke="#c8362f" stroke-width=".6" stroke-linejoin="round"/><polygon points="34,74 60,70 60,92" fill="#a82a28" stroke="#a82a28" stroke-width=".6" stroke-linejoin="round"/><polygon points="40,68 46,6 62,70" fill="#ee5a46" stroke="#ee5a46" stroke-width=".6" stroke-linejoin="round"/><polygon points="46,6 78,72 62,70" fill="#f78d5c" stroke="#f78d5c" stroke-width=".6" stroke-linejoin="round"/></svg></span><span id="brandname"></span></div>
     <span class="clocks" id="clocks"></span>
     <span class="pill" id="saved"></span>
+    <button class="btn sm bell" data-act="bell" aria-label="Notifications">🔔<span id="bellBadge"></span></button>
     <button class="btn sm" data-act="note">✎ Note</button>
   </div>
   <nav id="nav"></nav>
@@ -479,6 +500,7 @@ function step(r,d){
   save();render();toast(d<0?"Undone":"Redone");
 }
 function historyBox(r){
+  if(!Array.isArray(r.hist)){r.hist=[];r.pos=-1}
   return `<div class="row"><button class="btn sm" data-act="undo" ${r.pos<=0?"disabled":""}>↶ Undo</button><button class="btn sm" data-act="redo" ${r.pos>=r.hist.length-1?"disabled":""}>↷ Redo</button></div>
   <details class="card" style="margin-top:10px"><summary>Change history (${r.hist.length})</summary><table>${r.hist.map((h,i)=>`<tr><td>${esc(h.label)}${i===r.pos?" <b>← current</b>":""}${h.by?`<div class="mute">${esc(h.by)}</div>`:""}</td><td class="r mute">${when(h.at)}</td></tr>`).reverse().join("")}</table></details>`;
 }
@@ -488,7 +510,7 @@ let route="dash", filter="open", search="", draft=null, draftKey="";
 
 /* ---------- routing ---------- */
 function go(r){if(r==="settings")admin=null;route=r;try{location.hash="/"+r}catch(e){}render();scrollTo(0,0)}
-addEventListener("hashchange",()=>{const r=location.hash.slice(2)||"dash";if(r!==route){route=r;render()}});
+addEventListener("hashchange",()=>{const r=location.hash.replace(/^#\/?/,"")||"dash";if(r.startsWith("notices/")&&me){openNotices(r.split("/")[1]);return}if(r!==route){route=r;render()}});
 function myLayout(){try{return localStorage.getItem("ao-layout")||"auto"}catch(e){return "auto"}}
 function applyLayout(){
   let l=myLayout();
@@ -639,10 +661,10 @@ ${o.address?esc(o.address):'<span class="mute">No address yet</span>'}</div></di
     const account=`<div class="card"><h2 style="margin-top:0">My account</h2><div>Logged in as <b>${esc(me.name)}</b> (${esc(me.username)}) · ${isAdmin?"Admin":"User"}</div>
     <label>Layout (remembered on this device)</label><select id="slayout">${[["auto","Automatic"],["phone","Phone"],["tablet","Tablet"],["web","Web"]].map(([v,t])=>`<option value="${v}" ${myLayout()===v?"selected":""}>${t}</option>`).join("")}</select>
     <div class="row" style="margin-top:10px"><button class="btn" data-act="changepw">Change my password</button><button class="btn" data-act="logout">Log out</button></div></div>`;
-    if(!isAdmin)return `<h1>Account</h1>${account}<div class="mute">Version ${esc(version)}</div>`;
+    if(!isAdmin)return `<h1>Account</h1><div id="notifybox"></div>${account}<div class="mute">Version ${esc(version)}</div>`;
     if(!admin){loadAdmin();return `<h1>Settings</h1><div class="card mute">Loading…</div>`}
     const A=admin, d=A.dropbox, g=A.github, st=A.state;
-    return `<h1>Settings</h1>
+    return `<h1>Settings</h1><div id="notifybox"></div>
     <div class="card"><h2 style="margin-top:0">App</h2><label>App name</label><input id="sname" value="${esc(s.name)}">
     <label>Notes for Claude</label><textarea id="sclaude" placeholder="Standing instructions for Claude when it uses this app">${esc(s.claude)}</textarea></div>
     <div class="card"><h2 style="margin-top:0">Shipping prices</h2><div class="mute">The first one is filled in on every new order. Changing a price does not change existing orders.</div>
@@ -764,6 +786,7 @@ function render(){
   const tab={order:"orders",edit:"orders",leads:"orders",lead:"orders",product:"products",colours:"products",ideas:"products",idea:"products",cost:"costs",notes:"settings"}[v]||v;
   $("#nav").innerHTML=[["dash","Dashboard"],["orders","Orders"],["new","＋ New"],["products","Products"],["costs","Costs"],["settings",me.role==="admin"?"Settings":"Account"]].map(([r,t])=>`<button data-go="${r}" class="${tab===r?"on":""}">${t}</button>`).join("");
   $("#app").innerHTML=banners()+(views[v]||views.dash)(id);
+  if($("#notifybox")){drawNotify();loadNotify()}
   save();
 }
 
@@ -1053,7 +1076,7 @@ document.addEventListener("change",e=>{
 });
 
 /* ---------- start ---------- */
-function authScreen(html){document.body.className="phone";$("#nav").innerHTML="";$("#saved").textContent="";document.querySelector("header .btn").style.display="none";$("#app").innerHTML=html}
+function authScreen(html){document.body.className="phone";$("#nav").innerHTML="";$("#saved").textContent="";document.querySelectorAll("header .btn").forEach(b=>b.style.display="none");$("#app").innerHTML=html}
 function showSetup(){
   authScreen(`<div class="hero">${CRANE}<div><b>Welcome!</b><span class="mute">Create the first admin account.</span></div></div>
   <form class="card" id="authform"><label>Your name</label><input id="aname" value="Nadia"><label>Username</label><input id="auser" value="nadia" autocapitalize="none" autocomplete="username">
@@ -1075,10 +1098,122 @@ async function boot(){
     if(m.setup)return showSetup();
     if(!m.user)return showLogin(m.appName);
     me=m.user;const d=await api("/api/data");loadAll(d);status=d.status;version=d.version;
-    try{history.replaceState(null,"","#/dash")}catch(e){}
-    render();setInterval(poll,15000);
+    const h=location.hash.replace(/^#\/?/,""), nid=h.startsWith("notices/")?h.split("/")[1]:null;
+    try{history.replaceState(null,"",nid?"#/notices":"#/dash")}catch(e){}
+    if(nid)openNotices(nid);else{render();loadInbox()}
+    setInterval(poll,15000);swReg().then(()=>syncPush());
   }catch(e){$("#app").innerHTML=`<div class="card"><b>Can’t reach the app right now.</b><div class="mute">${esc(e.message)}</div><button class="btn" onclick="location.reload()">Try again</button></div>`}
 }
+/* ---------- phone notifications (Settings › Notifications, the 🔔 Notifications page, routing) ---------- */
+const pushSupported=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const keyBytes=b64=>{const s=atob(b64.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-b64.length%4)%4));return Uint8Array.from(s,c=>c.charCodeAt(0))};
+const myTz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){return ""}};
+async function swReg(){if(!("serviceWorker" in navigator))return null;try{return await navigator.serviceWorker.register("/sw.js",{scope:"/"})}catch(e){return null}}
+async function currentSub(){try{if(!pushSupported())return null;const r=await navigator.serviceWorker.ready;return await r.pushManager.getSubscription()}catch(e){return null}}
+async function syncPush(){   // keep the server's copy of this device's subscription fresh
+  if(!pushSupported()||Notification.permission!=="granted")return;
+  const sub=await currentSub();
+  if(sub)api("/api/push",{act:"subscribe",subscription:sub.toJSON(),origin:location.origin,tz:myTz()}).catch(()=>{});
+}
+let ntState=null, ntMsg="";
+const hourLabel=h=>`${h%12||12}:00 ${h<12?"am":"pm"}`;
+async function loadNotify(){
+  try{const sub=await currentSub();ntState=await api("/api/push",{act:"status",endpoint:sub?sub.endpoint:""});ntState.here=!!sub&&ntState.devices.some(d=>d.current)}catch(e){ntMsg=e.message}
+  drawNotify();
+}
+function drawNotify(){
+  const box=$("#notifybox");if(!box)return;
+  const st=ntState;
+  if(!st){box.innerHTML=`<div class="card"><h2 style="margin-top:0">Notifications</h2><div class="mute">${ntMsg?esc(ntMsg):"Loading…"}</div></div>`;return}
+  let setup;
+  if(!pushSupported()&&isIOS()&&!isStandalone())setup=`<div class="ntnote"><b>First, add the app to your Home Screen.</b> iPads and iPhones only send notifications to apps on the Home Screen:
+    <ol><li>In Safari, tap the Share button (the square with an arrow).</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open “Origami” from the new icon, log in, and come back to Settings › Notifications.</li></ol></div>`;
+  else if(!pushSupported())setup=`<div class="ntnote warn">This browser can’t show notifications from the app. On an iPad or iPhone, use the app from its Home Screen icon (iPadOS/iOS 16.4 or later).</div>`;
+  else if(Notification.permission==="denied")setup=`<div class="ntnote warn">${isIOS()?"Notifications are turned off for Origami. Turn them on in the iPad’s Settings › Notifications › Origami.":"Notifications are blocked for this app in the browser’s site settings."}</div>`;
+  else setup=st.here?`<div class="row"><span class="badge s3">On for this device</span><button class="btn sm" data-act="nttest">Send a test</button><button class="btn sm" data-act="ntoff">Turn off on this device</button></div>`
+    :`<button class="btn pri" data-act="nton">Turn on notifications on this device</button>`;
+  const boxes=g=>st.types.filter(t=>t.group===g).map(t=>`<label class="check ntchk"><input type="checkbox" data-ntk="${esc(t.key)}" ${t.on?"checked":""}><span class="txt">${esc(t.label)}</span></label>`).join("");
+  const others=me.role==="admin"?"Ashton or anyone else":"someone else";
+  box.innerHTML=`<div class="card"><h2 style="margin-top:0">Notifications on this device</h2>
+    <div class="mute" style="margin-bottom:8px">The app can tell you about orders even when it’s closed. Turn it on separately on each device you use.</div>
+    ${setup}${ntMsg?`<div class="warn" style="margin-top:6px">${esc(ntMsg)}</div>`:""}</div>
+  <div class="card"><h2 style="margin-top:0">What to tell you about</h2><div class="mute">Only yours, ${esc(me.name)}. Everyone picks their own.</div>
+    <h3 class="nth">Morning reminders</h3><div class="mute">Order due dates, one message each kind.</div>${boxes("morning")}
+    <div class="two"><div><label>Each day after</label><select id="nthour">${[...Array(24).keys()].map(h=>`<option value="${h}" ${st.hour===h?"selected":""}>${hourLabel(h)}</option>`).join("")}</select></div>
+    <div><label>Your time zone</label><select id="nttz">${st.tzs.map(([v,l])=>`<option value="${esc(v)}" ${st.tz===v?"selected":""}>${esc(l)}</option>`).join("")}</select></div></div>
+    <h3 class="nth">As it happens</h3><div class="mute">When ${others} does something. Several changes within a few minutes come as one message.${st.waiting?` ${st.waiting} waiting to send.`:""}</div>${boxes("instant")}
+    ${st.types.some(t=>t.group==="admin")?`<h3 class="nth">Problems and updates</h3>${boxes("admin")}`:""}
+    <div class="row" style="margin-top:12px"><button class="btn sm" data-act="ntcheck">Check today’s reminders now</button>${st.waiting?'<button class="btn sm" data-act="ntflush">Send waiting changes now</button>':""}</div></div>
+  ${st.devices.length?`<div class="card"><h2 style="margin-top:0">Your devices with notifications</h2><table>${st.devices.map(d=>`<tr><td>${esc(d.device||"Device")}${d.current?' <span class="badge s1">this one</span>':""}<div class="mute">added ${new Date(d.added*1000).toLocaleDateString("en-CA",{day:"numeric",month:"short",year:"numeric"})}</div></td><td class="r"><button class="btn sm" data-act="ntrm" data-v="${esc(d.id)}">Remove</button></td></tr>`).join("")}</table></div>`:""}`;
+}
+async function ntPost(b,msg){try{ntMsg="";const r=await api("/api/push",b);if(r.types){ntState=Object.assign(r,{here:ntState&&ntState.here})}if(msg)toast(msg);drawNotify();return r}catch(e){toast(e.message);return null}}
+Object.assign(acts,{
+  async nton(){
+    ntMsg="Asking your device…";drawNotify();
+    try{
+      const perm=await Notification.requestPermission();
+      if(perm!=="granted"){ntMsg=isIOS()?"Notifications are blocked. Turn them on in Settings › Notifications › Origami, then try again.":"Notifications are blocked for this app in the browser’s settings.";return drawNotify()}
+      await swReg();const reg=await navigator.serviceWorker.ready;
+      const s2=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:keyBytes(ntState.publicKey)});
+      const r=await api("/api/push",{act:"subscribe",subscription:s2.toJSON(),origin:location.origin,tz:myTz()});
+      ntState=Object.assign(r,{here:true});ntMsg="";drawNotify();toast("Notifications are on for this device.");
+    }catch(e){ntMsg="Couldn’t turn them on: "+e.message;drawNotify()}
+  },
+  async nttest(){const r=await ntPost({act:"test"});if(r)toast(`Test sent to ${r.sent} device${r.sent===1?"":"s"}.`)},
+  async ntoff(){const sub=await currentSub();const ep=sub&&sub.endpoint;try{if(sub)await sub.unsubscribe()}catch(e){}
+    const r=await ntPost({act:"unsubscribe",endpoint:ep});if(r){ntState.here=false;drawNotify();toast("Notifications are off for this device.")}},
+  async ntrm(id){const r=await ntPost({act:"unsubscribe",id});if(r){const sub=await currentSub();ntState.here=!!sub&&ntState.devices.some(d=>d.current);drawNotify()}},
+  async ntcheck(){const r=await ntPost({act:"daily-now"});if(r){toast(r.sent?`Sent ${r.sent} reminder${r.sent===1?"":"s"}.`:"Nothing to remind you about today.");loadInbox()}},
+  async ntflush(){const r=await ntPost({act:"flush-now"});if(r){toast(r.sent?"Sent.":"Nothing waiting.");loadNotify();loadInbox()}},
+  bell(){openNotices()},
+  ntoggle(id){inbox.open.has(id)?inbox.open.delete(id):inbox.open.add(id);const n=inbox.items.find(x=>x.id===id);if(n&&!n.read)markRead([id]);render()},
+  ntreadall(){markRead("all").then(()=>render())}
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.ntk)ntPost({act:"prefs",prefs:{[t.dataset.ntk]:t.checked}},"Saved.");
+  if(t.id==="nthour")ntPost({act:"prefs",hour:+t.value},"Saved.");
+  if(t.id==="nttz")ntPost({act:"prefs",tz:t.value},"Saved.");
+});
+/* the Notifications page: everything sent to you, with the full detail; a tapped notification opens its entry */
+const inbox={items:[],unread:0,loaded:false,focus:null,open:new Set()};
+const NOTICE_ICONS={due7:"📅",due1:"📅",due0:"📅",overdue:"⚠️",neworder:"🆕",changes:"✏️",problems:"⚠️",update:"⬆️",test:"✅"};
+const viewLabel=v=>v.startsWith("order/")?"Open order":v.startsWith("lead/")?"Open interested customer":"Open "+({dash:"Dashboard",orders:"Orders",leads:"Interested",costs:"Costs",products:"Products",colours:"Paper colours",ideas:"Ideas",settings:"Settings"}[v]||v);
+function setInbox(r){inbox.items=r.items||[];inbox.unread=r.unread||0;inbox.loaded=true;const b=$("#bellBadge");if(b)b.textContent=inbox.unread?String(inbox.unread>99?"99+":inbox.unread):""}
+async function loadInbox(){try{setInbox(await api("/api/push",{act:"inbox"}))}catch(e){}}
+async function markRead(ids){if(!ids.length)return;try{setInbox(await api("/api/push",ids==="all"?{act:"read",all:true}:{act:"read",ids}))}catch(e){}}
+function openNotices(id){
+  inbox.focus=id||null;if(id)inbox.open.add(id);
+  go("notices");
+  loadInbox().then(()=>{
+    if(!route.startsWith("notices"))return;
+    render();
+    if(id){const n=inbox.items.find(x=>x.id===id);if(n&&!n.read)markRead([id]).then(()=>route.startsWith("notices")&&render());
+      setTimeout(()=>{const li=document.querySelector(`[data-notice="${id}"]`);if(li)li.scrollIntoView({block:"center"})},60)}
+  });
+}
+views.notices=function(){
+  let dayk="";const rows=[];
+  for(const n of inbox.items){
+    const d=new Date(n.at*1000),dk=d.toDateString();
+    if(dk!==dayk){dayk=dk;rows.push(`<div class="ntday">${dk===new Date().toDateString()?"Today":d.toLocaleDateString("en-CA",{weekday:"long",day:"numeric",month:"long"})}</div>`)}
+    const open=inbox.open.has(n.id), lines=n.lines&&n.lines.length?n.lines:[[n.body,n.go]];
+    const gos=[...new Set([...lines.map(l=>l[1]),n.go])].filter(v=>v&&v!=="notices"&&v!=="dash").slice(0,3);
+    rows.push(`<div class="ntitem card${n.read?"":" unread"}${open?" open":""}${inbox.focus===n.id?" focus":""}" data-notice="${esc(n.id)}">
+      <button class="nthead" data-act="ntoggle" data-v="${esc(n.id)}" aria-expanded="${open}"><span class="dot"></span><span style="flex:1;min-width:0"><span class="nttitle">${NOTICE_ICONS[n.kind]||"🔔"} ${esc(n.title)}</span>${open?"":`<div class="ntbody">${esc(n.body)}</div>`}</span><span class="ntwhen">${d.toLocaleTimeString("en-CA",{hour:"numeric",minute:"2-digit"})}</span></button>
+      ${open?`<div class="ntdetail"><ul>${lines.map(([t,v])=>`<li class="${t.startsWith(" ")?"sub":""}">${esc(t.trim())}${v&&v.startsWith("order/")?` <button class="btn sm" data-go="${esc(v)}">Open</button>`:""}</li>`).join("")}</ul>
+        <div class="row" style="margin-top:8px">${gos.filter(v=>!v.startsWith("order/")||lines.length<2).map((v,i)=>`<button class="btn sm${i?"":" pri"}" data-go="${esc(v)}">${viewLabel(v)}</button>`).join("")}</div></div>`:""}</div>`);
+  }
+  return `<h1>Notifications</h1><div class="mute" style="margin-bottom:10px">Everything the app has sent you in the last 4 months, newest first. Tap one to read it in full.</div>
+  <div class="row" style="margin-bottom:10px">${inbox.unread?`<button class="btn sm" data-act="ntreadall">Mark all ${inbox.unread} as read</button>`:""}<button class="btn sm" data-go="settings">Notification settings</button></div>
+  ${rows.length?rows.join(""):`<div class="card mute">${inbox.loaded?"Nothing yet. Notifications appear here once they’re turned on in Settings.":"Loading…"}</div>`}`;
+};
+if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",ev=>{const v=ev.data&&ev.data.go;if(!v||!me)return;
+  if(v.startsWith("notices/"))openNotices(v.split("/")[1]);else go(v)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&me)loadInbox().then(()=>{if(route.startsWith("notices"))render()})});
+
 function tickClocks(){
   const el=$("#clocks");if(!el)return;
   const t=z=>new Date().toLocaleTimeString("en-CA",{timeZone:z,hour:"numeric",minute:"2-digit"}).replace(/\s?([ap])\.?m\.?/i,(m,x)=>" "+x.toUpperCase()+"M");
