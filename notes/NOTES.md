@@ -2,9 +2,9 @@
 
 Open notes are listed first. When a version completes notes, list their ids in app/completed-notes.json.
 
-## [Open] Idea (mx7jb8rcg7l7w)
-In paper colours when you tap the colour box, add a 4th colour selection option for patterns. Make sure one of the options is floral. Add a bunch of other patterns that you might find in origami that might be requested or popular
-_Screen #/colours · 2026-12-03 12:32 · Other · Nadia_
+## [Open] Idea (mxbrdtwwf8k73)
+Add a priority setting where I can move more important orders to the top and they are indicated to be the next priority
+_Screen #/dash · 2026-12-06 11:29 · Other · Nadia_
 
 ## [Done] Idea (mwz4gkotn4yi5)
 Add a interested customer section so I can keep track of people who have expressed interest.
@@ -100,3 +100,7 @@ _Screen #/dash · 2026-12-03 12:23 · Other · Nadia_
 ## [Done] Idea (mx7j1tu3so3de)
 In the Envelope step - have the persons name first then the address. This is being sent to a person, not just an address so the full address must include the persons name.
 _Screen #/order · 2026-12-03 12:24 · Other · Nadia_
+
+## [Done] Idea (mx7jb8rcg7l7w)
+In paper colours when you tap the colour box, add a 4th colour selection option for patterns. Make sure one of the options is floral. Add a bunch of other patterns that you might find in origami that might be requested or popular
+_Screen #/colours · 2026-12-03 12:32 · Other · Nadia_
