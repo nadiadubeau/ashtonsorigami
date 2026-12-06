@@ -1133,9 +1133,14 @@ def describe_change(coll, before, after, who):
             parts.append("ticked “%s” on %s" % (s, _on(o)))
         if removed and not (sa != sb):
             parts.append("unticked %d step%s on %s" % (len(removed), "" if len(removed) == 1 else "s", _on(o)))
+        pb, pa = before.get("prio"), after.get("prio")
+        if (pb is None) != (pa is None):
+            parts.append("%s %s" % ("made" if pa is not None else "removed priority from", _on(o) + (" a priority" if pa is not None else "")))
+        elif pa is not None and pa != pb:
+            parts.append("moved %s to priority %s" % (_on(o), pa))
         if bool(after.get("paid")) != bool(before.get("paid")):
             parts.append("marked %s %s" % (_on(o), "paid" if after.get("paid") else "unpaid"))
-        skip = {"status", "checks", "paid", "hist", "pos", "stamps", "_rev", "number", "id", "tracking"}
+        skip = {"status", "checks", "paid", "hist", "pos", "stamps", "_rev", "number", "id", "tracking", "prio"}
         if any(json.dumps(before.get(k), sort_keys=True) != json.dumps(after.get(k), sort_keys=True)
                for k in set(before) | set(after) if k not in skip):
             if not parts:

@@ -231,6 +231,14 @@ header .bell{position:relative;background:#fff8ec!important;border-color:#fff8ec
 .ntitem .ntdetail li.sub{padding:1px 0 1px 14px;border-top:0;font-size:14px}
 .ntitem.focus{box-shadow:0 0 0 2px var(--indigo)}
 .ntchk input:checked+.txt{color:var(--ink)!important;text-decoration:none!important}
+
+/* ---------- priority ---------- */
+.priotag{display:inline-block;margin-right:8px;font-size:12px;font-weight:800;color:#7a4b00;background:#fde7a8;border-radius:99px;padding:2px 10px;margin-bottom:3px}
+button.tap.orow.prio{border-left:6px solid #f4b942!important;background:#fffaf0}
+.prow{display:flex;gap:6px;align-items:stretch}.prow>.card{flex:1;min-width:0}
+.parrows{display:flex;flex-direction:column;gap:4px;justify-content:center}.parrows .btn{min-height:40px;padding:4px 10px}
+.prioline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 12px}.prioline .priotag{margin:0;font-size:14px;padding:5px 12px}
+.prioadd{margin:-4px 0 12px}
 </style>
 </head>
 <body class="phone">
@@ -524,12 +532,16 @@ addEventListener("resize",applyLayout);
 const badge=s=>`<span class="badge s${s}">${STATES[s]}</span>`;
 function orderCard(o){
   const late=o.status<4&&o.due&&o.due<today();
-  return `<button class="card tap orow" data-go="order/${o.id}">
-  <div class="ol"><b>#${pad(o.number)} · ${esc(o.customer)}</b><div class="mute oitems">${esc(o.lines.map(l=>l.qty+"× "+l.name+(colText(l)?" ("+colText(l)+")":"")).join(", "))}</div>
+  const pr=isPrio(o), nu=pr&&nextUpId()===o.id;
+  return `<button class="card tap orow${pr?" prio":""}" data-go="order/${o.id}">
+  <div class="ol">${pr?`<div class="priotag">${nu?"⭐ Next up":"⭐ Priority "+(prioList().indexOf(o)+1)}</div>`:""}<b>#${pad(o.number)} · ${esc(o.customer)}</b><div class="mute oitems">${esc(o.lines.map(l=>l.qty+"× "+l.name+(colText(l)?" ("+colText(l)+")":"")).join(", "))}</div>
   <div class="${late?"warn":"mute"}">${o.due?(late?"Overdue: ":"Due ")+day(o.due):"No due date"}</div></div>
   <div class="or">${badge(o.status)}<div><b>${money(total(o))}</b>${unpriced(o)?' <span class="warn">+ quote</span>':""}</div><div class="mute">${o.paid?"Paid":"Unpaid"}</div></div></button>`;
 }
-const byDue=(a,b)=>(a.due||"9999").localeCompare(b.due||"9999")||a.number-b.number;
+const isPrio=o=>o.prio!=null&&o.prio!==""&&o.status<4;
+const prioList=()=>db.orders.filter(isPrio).sort((a,b)=>a.prio-b.prio);
+const nextUpId=()=>{const p=prioList();return p.length?p[0].id:null};
+const byDue=(a,b)=>(isPrio(b)-isPrio(a))||(isPrio(a)&&isPrio(b)?a.prio-b.prio:0)||(a.due||"9999").localeCompare(b.due||"9999")||a.number-b.number;
 const views={
   dash(){
     const os=db.orders, open=os.filter(o=>o.status<4), sum=a=>a.reduce((t,o)=>t+cents(total(o)),0)/100;
@@ -555,6 +567,8 @@ const views={
     const o=db.orders.find(x=>x.id===id); if(!o)return `<div class="card">Order not found.</div>`;
     return `<button class="btn sm backbtn" data-go="orders">← Back to orders</button>
     <div class="row between"><h1>Order #${pad(o.number)}</h1>${badge(o.status)}</div>
+    ${o.status<4?(isPrio(o)?`<div class="prioline"><span class="priotag">${nextUpId()===o.id?"⭐ Next up":"⭐ Priority "+(prioList().indexOf(o)+1)+" of "+prioList().length}</span><button class="btn sm" data-act="prioup" data-v="${o.id}" ${prioList()[0]===o?"disabled":""}>▲ Higher</button><button class="btn sm" data-act="priodown" data-v="${o.id}" ${prioList().slice(-1)[0]===o?"disabled":""}>▼ Lower</button><button class="btn sm" data-act="prio" data-v="${o.id}">Remove priority</button></div>`
+      :`<button class="btn sm prioadd" data-act="prio" data-v="${o.id}">☆ Make this a priority</button>`):""}
     <div class="split"><div>
     <div class="card"><div class="steps">${STATES.map((s,i)=>`<div class="step ${i<=o.status?"done":""} ${i===o.status?"now":""}"><i></i>${s}</div>`).join("")}</div>
     ${o.status<4?`<button class="btn pri wide" data-act="advance" ${o.status===2&&left(o)?"disabled":""}>${NEXT[o.status]} →</button>${o.status===2&&left(o)?`<div class="warn" style="margin-top:8px;text-align:center">Check off ${left(o)} more item${left(o)===1?"":"s"} first</div>`:""}`:`<div class="mute">Shipped ${o.stamps[4]?when(o.stamps[4]):""}${o.tracking?" · Tracking: "+esc(o.tracking):""}</div>`}
@@ -735,11 +749,18 @@ function makeDialog(o){
   if($("#mkall"))$("#mkall").onclick=()=>{change(o,"All items made",()=>o.lines.forEach(l=>units(l).forEach(k=>o.checks[k]=true)));makeDialog(o)};
   if(!d.open)d.showModal();
 }
+function prioMove(id,dir){
+  const p=prioList(), i=p.findIndex(o=>o.id===id), j=i+dir;
+  if(i<0||j<0||j>=p.length)return;
+  p.splice(j,0,p.splice(i,1)[0]);
+  p.forEach((o,k)=>{if(o.prio!==k+1){o.prio=k+1;track(o,k===0?"Moved to next up":"Priority order changed")}});
+  save();render();
+}
 function orderList(){
   const q=search.trim().toLowerCase();
   return db.orders.filter(o=>filter==="all"||(filter==="open"?o.status<4:o.status===+filter))
     .filter(o=>!q||[pad(o.number),o.customer,...o.lines.map(l=>l.name)].join(" ").toLowerCase().includes(q))
-    .sort(byDue).map(orderCard).join("")||'<div class="card mute">No orders here.</div>';
+    .sort(byDue).map(o=>isPrio(o)?`<div class="prow">${orderCard(o)}<div class="parrows"><button class="btn sm" data-act="prioup" data-v="${o.id}" aria-label="Move up" ${prioList()[0]===o?"disabled":""}>▲</button><button class="btn sm" data-act="priodown" data-v="${o.id}" aria-label="Move down" ${prioList().slice(-1)[0]===o?"disabled":""}>▼</button></div></div>`:orderCard(o)).join("")||'<div class="card mute">No orders here.</div>';
 }
 function orderForm(id){
   const existing=id&&db.orders.find(o=>o.id===id), key="o:"+(id||"new");
@@ -835,6 +856,12 @@ const acts={
   copyorder(){const o=current();copy(`Order #${pad(o.number)} for ${o.customer}\n`+(o.address?`Ship to:\n${mailTo(o)}\n\n`:"")+o.lines.map(l=>`${l.qty} x ${l.name}${colText(l)?" - "+colText(l):""}${l.desc?" ("+l.desc+")":""} - ${l.price===""?"to be quoted":money(lineTotal(l))}`).join("\n")+`\n${shipLabel(o)}: ${money(o.shipping)}\nTotal: ${money(total(o))}`)},
   delorder(){const o=current();ask(`<b>Delete order #${pad(o.number)}?</b><div class="mute">This can’t be undone.</div>`,"Delete",()=>{db.orders=db.orders.filter(x=>x!==o);go("orders")})},
   makelist(){makeDialog(current())},
+  prio(id){
+    const o=db.orders.find(x=>x.id===id);if(!o)return;
+    if(isPrio(o)){change(o,"Priority removed",()=>{delete o.prio});toast("No longer a priority")}
+    else{const last=prioList().slice(-1)[0];change(o,"Made a priority",()=>{o.prio=last?last.prio+1:1});toast(prioList()[0]===o?"Now next up":"Added to the bottom of your priorities")}
+  },
+  prioup(id){prioMove(id,-1)},priodown(id){prioMove(id,1)},
   addprice(i){
     const o=current(), l=o.lines[+i];
     ask(`<b>Price for ${esc(l.name)}</b><div class="mute">Quantity: ${esc(l.qty)}</div><label>Price each ($)</label><input id="quote" type="number" min="0" step="0.01" inputmode="decimal">`,"Save price",()=>{
