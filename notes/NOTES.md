@@ -10,6 +10,10 @@ _Screen #/order · 2026-12-06 18:03 · Other · Nadia_
 For recipient address make sure it is formatted right line by line
 _Screen #/order · 2026-12-07 01:13 · Other · Nadia_
 
+## [Open] Idea (mxckv9nstm3gt)
+Change recipient to an easier word for a kid to understand
+_Screen #/order · 2026-12-07 01:14 · Other · Nadia_
+
 ## [Done] Idea (mwz4gkotn4yi5)
 Add a interested customer section so I can keep track of people who have expressed interest.
 _Screen #/dash · 2026-11-27 15:14 · Android · Nadia_
