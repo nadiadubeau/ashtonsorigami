@@ -834,12 +834,10 @@ function noteDialog(o){
   const first=nm.length?(/^(grandma|grandpa|granny|nana|papa|aunt|auntie|uncle|mr\.?|mrs\.?|ms\.?|miss|dr\.?)$/i.test(nm[0])&&nm[1]?nm[0]+" "+nm[1]:nm[0]):"(their name)";
   const card=lines=>`<div class="notecard"><div class="notecrane">${CRANE}</div>${lines.map(l=>l?`<div>${esc(l)}</div>`:`<div class="gap"></div>`).join("")}</div>`;
   const xmas=new Date().getMonth()>=10?["Merry Christmas!",""]:[]; /* only shown in November and December */
-  const long=["Dear "+first+",","","Thank you for buying my origami! I folded it all by myself. Some of the folds were tricky but I kept trying until it looked just right.","","I hope you like it as much as I liked making it. Thanks for helping my business!","",...xmas,"From,","Ashton"];
   const short=["Dear "+first+",","","Thank you for buying my origami! I made it myself and I hope you like it.","",...xmas,"From,","Ashton"];
   const d=$("#dlg");
-  d.innerHTML=`<b style="font-size:19px">What to write in the thank you note</b><div class="mute" style="margin:2px 0 8px">Copy one of these in your own handwriting. It doesn’t have to be exact. Saying it your own way is even better!</div>
-  <div class="notelabel">Big card</div>${card(long)}
-  <div class="notelabel">Small card</div>${card(short)}
+  d.innerHTML=`<b style="font-size:19px">What to write in the thank you note</b><div class="mute" style="margin:2px 0 8px">Copy this in your own handwriting. It doesn’t have to be exact. Saying it your own way is even better!</div>
+  ${card(short)}
   <ul class="envsteps" style="margin-top:10px">
    <li>Write the customer’s first name after “Dear”${first!=="(their name)"?` (for this order it’s <b>${esc(first)}</b>)`:""}.</li>
    <li>Sign your name at the bottom. You can draw a little crane or a smiley face too!</li>
