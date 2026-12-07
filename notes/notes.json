@@ -284,5 +284,16 @@
   "done": false,
   "by": "Nadia",
   "_rev": 366
+ },
+ {
+  "id": "mxckv9nstm3gt",
+  "type": "Idea",
+  "text": "Change recipient to an easier word for a kid to understand",
+  "screen": "#/order",
+  "at": 1796606072488,
+  "device": "Other",
+  "done": false,
+  "by": "Nadia",
+  "_rev": 367
  }
 ]
