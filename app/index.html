@@ -833,8 +833,9 @@ function noteDialog(o){
   const nm=(o.recipient||o.customer||"").trim().split(/\s+/).filter(Boolean);
   const first=nm.length?(/^(grandma|grandpa|granny|nana|papa|aunt|auntie|uncle|mr\.?|mrs\.?|ms\.?|miss|dr\.?)$/i.test(nm[0])&&nm[1]?nm[0]+" "+nm[1]:nm[0]):"(their name)";
   const card=lines=>`<div class="notecard"><div class="notecrane">${CRANE}</div>${lines.map(l=>l?`<div>${esc(l)}</div>`:`<div class="gap"></div>`).join("")}</div>`;
-  const long=["Dear "+first+",","","Thank you for buying my origami! I folded it all by myself. Some of the folds were tricky but I kept trying until it looked just right.","","I hope you like it as much as I liked making it. Thanks for helping my business!","","From,","Ashton"];
-  const short=["Dear "+first+",","","Thank you for buying my origami! I made it myself and I hope you like it.","","From,","Ashton"];
+  const xmas=new Date().getMonth()>=10?["Merry Christmas!",""]:[]; /* only shown in November and December */
+  const long=["Dear "+first+",","","Thank you for buying my origami! I folded it all by myself. Some of the folds were tricky but I kept trying until it looked just right.","","I hope you like it as much as I liked making it. Thanks for helping my business!","",...xmas,"From,","Ashton"];
+  const short=["Dear "+first+",","","Thank you for buying my origami! I made it myself and I hope you like it.","",...xmas,"From,","Ashton"];
   const d=$("#dlg");
   d.innerHTML=`<b style="font-size:19px">What to write in the thank you note</b><div class="mute" style="margin:2px 0 8px">Copy one of these in your own handwriting. It doesn’t have to be exact. Saying it your own way is even better!</div>
   <div class="notelabel">Big card</div>${card(long)}
