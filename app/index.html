@@ -239,6 +239,16 @@ button.tap.orow.prio{border-left:6px solid #f4b942!important;background:#fffaf0}
 .parrows{display:flex;flex-direction:column;gap:4px;justify-content:center}.parrows .btn{min-height:40px;padding:4px 10px}
 .prioline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 12px}.prioline .priotag{margin:0;font-size:14px;padding:5px 12px}
 .prioadd{margin:-4px 0 12px}
+
+/* ---------- envelope help, pieces ---------- */
+.addrblock{line-height:1.45;margin-top:2px}
+.addrsmall{white-space:pre-line;font-size:14px;line-height:1.4;color:var(--ink);background:#fff8e6;border-radius:8px;padding:6px 10px;margin-top:4px;display:inline-block}
+.howbtn{width:100%;margin:2px 0 6px;background:#fff3d6!important;border-color:#f4b942!important}
+.linkbtn{font:inherit;font-size:14px;font-weight:700;color:var(--indigo);background:none;border:0;padding:0 0 8px 38px;cursor:pointer;text-decoration:underline}
+.envsvg{width:100%;height:auto;display:block;margin:4px 0}
+.envsteps{padding-left:22px;margin:8px 0}.envsteps li{margin:6px 0}
+.envsteps .c1{color:#3d5a99}.envsteps .c2{color:#8a6200}.envsteps .c3{color:#c8362f}
+.sethead{font-weight:800;color:var(--indigo);margin:10px 0 0 8px;font-size:14px}
 </style>
 </head>
 <body class="phone">
@@ -277,9 +287,11 @@ const total=o=>(cents(subtotal(o))+cents(o.shipping))/100;
 const unpriced=o=>o.lines.some(l=>l.price===""||l.price==null);
 
 /* ---------- packing checklist and shipping ---------- */
-const PACK=[["photo","Photos taken and sent to Nadia"],["env","Recipient name and address written on envelope"],["ret","Return address written on envelope"],["card","Piece of cardboard put in envelope"],["note","Thank you note put in envelope"],["orig","Origami put in envelope"],["seal","Envelope sealed"],["stamp","Postage stamp attached"]];
+const PACK=[["photo","Photos taken and sent to Nadia"],["env","Their name and address written on the front"],["ret","Our return address written in the top left corner"],["card","Piece of cardboard put in envelope"],["note","Thank you note put in envelope"],["orig","Origami put in envelope"],["seal","Envelope sealed"],["stamp","Stamp stuck in the top right corner"]];
 /* each item made gets its own tick: checks["<line id>#<n>"]; an older whole-line tick (checks["<line id>"]) counts as all made */
-const units=l=>Array.from({length:Math.max(1,+l.qty||1)},(_,i)=>l.id+"#"+(i+1));
+const piecesOf=l=>{const own=parseInt(l.pieces,10);if(own>0)return Math.min(own,200);const p=l.pid&&db.products.find(x=>x.id===l.pid);const n=p?parseInt(p.pieces,10):0;return n>0?Math.min(n,200):1};
+const pieceName=l=>{const p=l.pid&&db.products.find(x=>x.id===l.pid);return ((l.pieceName||(p&&p.pieceName)||"")+"").trim()};
+const units=l=>Array.from({length:Math.max(1,(+l.qty||1)*piecesOf(l))},(_,i)=>l.id+"#"+(i+1));
 const unitDone=(o,l,k)=>!!(o.checks[l.id]||o.checks[k]);
 const madeCount=(o,l)=>units(l).filter(k=>unitDone(o,l,k)).length;
 const itemsLeft=o=>o.lines.reduce((a,l)=>a+units(l).length-madeCount(o,l),0);
@@ -358,21 +370,25 @@ const postalOK=p=>/^[A-Z]\d[A-Z] \d[A-Z]\d$/.test(fixPostal(p));
 const fmtAddr=a=>[a.line1,a.line2,[a.city,[a.prov,isCanada(a)?fixPostal(a.postal):a.postal].filter(Boolean).join("  ")].filter(x=>x&&x.trim()).join(" "),isCanada(a)?"":a.country].map(x=>(x||"").trim()).filter(Boolean).join("\n");
 /* best guess at splitting an older free-text address into the new boxes */
 function parseAddr(s){
-  const a=blankAddr(), lines=(s||"").split(/\n+/).map(x=>x.trim()).filter(Boolean);
-  if(!lines.length)return a;
-  let last=lines[lines.length-1];
-  const pc=last.match(/([A-Za-z]\d[A-Za-z])\s*(\d[A-Za-z]\d)\s*$/);
-  if(pc){a.postal=(pc[1]+" "+pc[2]).toUpperCase();last=last.slice(0,pc.index).trim()}
-  const pv=last.match(/[ ,]+([A-Za-z]{2})\.?$/);
-  if(pv&&PROVS.some(p=>p[0]===pv[1].toUpperCase())){a.prov=pv[1].toUpperCase();last=last.slice(0,pv.index).trim()}
-  if((pc||a.prov)&&lines.length>1){a.city=last.replace(/,$/,"");lines.pop()}
-  a.line1=lines[0]||"";a.line2=lines.slice(1).join(", ");
+  /* splits a typed address (on several lines, or one line with commas) into street / unit / city / province / postal code */
+  const a=blankAddr(), parts=(s||"").split(/\n+|,/).map(x=>x.trim()).filter(Boolean);
+  if(parts.length&&/^(canada|ca)$/i.test(parts[parts.length-1]))parts.pop();
+  else if(parts.length>1&&/^(usa|us|united states)$/i.test(parts[parts.length-1])){parts.pop();a.country="United States"}
+  if(!parts.length)return a;
+  let last=parts.pop(), found=false;
+  const pc=last.match(/(^|\s)([A-Za-z]\d[A-Za-z])\s*(\d[A-Za-z]\d)\s*$/);
+  if(pc){a.postal=(pc[2]+" "+pc[3]).toUpperCase();last=last.slice(0,pc.index).trim();found=true}
+  const pv=last.match(/(^|\s)([A-Za-z]{2})\.?$/);
+  if(pv&&PROVS.some(p=>p[0]===pv[2].toUpperCase())){a.prov=pv[2].toUpperCase();last=last.slice(0,pv.index).trim();found=true}
+  else if(!last&&parts.length){const pv2=parts[parts.length-1].match(/^([A-Za-z]{2})\.?$/);if(pv2&&PROVS.some(p=>p[0]===pv2[1].toUpperCase())){a.prov=pv2[1].toUpperCase();parts.pop()}}
+  if(found){a.city=last||(parts.length>1?parts.pop():"")}else parts.push(last);
+  a.line1=parts[0]||"";a.line2=parts.slice(1).join(", ");
   return a;
 }
 function addrFields(a){
   const can=isCanada(a);
-  return `<div class="fieldhead" style="margin-top:14px">Shipping address</div>
-  <label>Recipient name</label><input data-f="recipient" autocomplete="off" placeholder="${esc((draft&&draft.customer)||"Same as the customer")}" value="${esc((draft&&draft.recipient)||"")}">
+  return `<div class="fieldhead" style="margin-top:14px">Send to</div>
+  <label>Who is it going to? (their name)</label><input data-f="recipient" autocomplete="off" placeholder="${esc((draft&&draft.customer)||"Same as the customer")}" value="${esc((draft&&draft.recipient)||"")}">
   <label>Street address</label><input data-a="line1" autocomplete="off" placeholder="123 Main St" value="${esc(a.line1)}">
   <label>Apartment, unit, PO box (optional)</label><input data-a="line2" autocomplete="off" value="${esc(a.line2)}">
   <div class="two"><div><label>City / town</label><input data-a="city" value="${esc(a.city)}"></div>
@@ -381,7 +397,10 @@ function addrFields(a){
   <div><label>Country</label><input data-a="country" list="countries" value="${esc(a.country)}"><datalist id="countries"><option>Canada</option><option>United States</option></datalist></div></div>
   ${a.postal&&can&&!postalOK(a.postal)?'<div class="warn" id="pcwarn">That postal code doesn’t look right (A1A 1A1).</div>':'<div class="warn" id="pcwarn"></div>'}`;
 }
-const mailTo=o=>((o.recipient||o.customer||"").trim()+"\n"+(o.address||"")).trim();
+/* the address as it goes on the envelope, one thing per line: name / street / unit / CITY PROV  POSTAL / country */
+const mailLines=o=>{const a=o.addr&&(o.addr.line1||o.addr.city||o.addr.postal)?o.addr:parseAddr(o.address);
+  return [(o.recipient||o.customer||"").trim(),...fmtAddr(a).split("\n")].map(x=>x.trim()).filter(Boolean)};
+const mailTo=o=>mailLines(o).join("\n");
 const STARTER_COLOURS=[["Red","#d62f2a"],["Orange","#f28c28"],["Yellow","#f6d13a"],["Green","#3aa655"],["Teal","#2a9d8f"],["Light blue","#6cb4e8"],["Navy","#22366b"],["Purple","#8a63b8"],["Pink","#f49ac1"],["White","#ffffff"],["Black","#222222"],["Gold","#d4af37"],["Silver","#c0c0c0"]];
 const missingStarters=()=>STARTER_COLOURS.filter(([n])=>!db.colours.some(c=>(c.name||"").trim().toLowerCase()===n.toLowerCase()));
 const shipLabel=o=>o.shipName?"Shipping ("+o.shipName+")":"Shipping";
@@ -574,8 +593,7 @@ const views={
     ${o.status<4?`<button class="btn pri wide" data-act="advance" ${o.status===2&&left(o)?"disabled":""}>${NEXT[o.status]} →</button>${o.status===2&&left(o)?`<div class="warn" style="margin-top:8px;text-align:center">Check off ${left(o)} more item${left(o)===1?"":"s"} first</div>`:""}`:`<div class="mute">Shipped ${o.stamps[4]?when(o.stamps[4]):""}${o.tracking?" · Tracking: "+esc(o.tracking):""}</div>`}
     ${o.status>0?`<button class="btn sm" style="margin-top:8px" data-act="back">← Move back to “${STATES[o.status-1]}”</button>`:""}</div>
     <div class="card"><b>${esc(o.customer)}</b><div class="mute">${esc(o.contact)}</div><div class="mute">${o.due?"Due "+day(o.due):"No due date"}</div>
-    <div class="fieldhead">Shipping address</div><div style="white-space:pre-wrap"><b>${esc(o.recipient||o.customer)}</b>
-${o.address?esc(o.address):'<span class="mute">No address yet</span>'}</div></div>
+    <div class="fieldhead">Send to</div><div class="addrblock">${o.address?mailLines(o).map((x,i)=>i?esc(x):`<b>${esc(x)}</b>`).join("<br>"):`<b>${esc(o.recipient||o.customer)}</b><br><span class="mute">No address yet</span>`}</div></div>
     ${o.notes?`<div class="card" style="white-space:pre-wrap">${esc(o.notes)}</div>`:""}
     </div><div>
     ${o.status===2?checklist(o):""}
@@ -593,11 +611,14 @@ ${o.address?esc(o.address):'<span class="mute">No address yet</span>'}</div></di
   },
   product(id){
     const key="p:"+id, p=db.products.find(x=>x.id===id);
-    if(draftKey!==key){draftKey=key;draft=p?snap(p):{id:uid(),name:"",desc:"",price:"",active:true,photo:""}}
+    if(draftKey!==key){draftKey=key;draft=p?snap(p):{id:uid(),name:"",desc:"",price:"",active:true,photo:"",pieces:1,pieceName:""}}
     return `<h1>${p?"Edit product":"New product"}</h1><div class="card">
     <label>Name</label><input data-f="name" value="${esc(draft.name)}">
     <label>Description</label><textarea data-f="desc">${esc(draft.desc)}</textarea>
     <label>Price ($)</label><input data-f="price" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(draft.price)}">
+    <div class="two"><div><label>Pieces to make for each one</label><input data-f="pieces" type="number" min="1" max="200" step="1" inputmode="numeric" value="${esc(draft.pieces||1)}"></div>
+    <div><label>What is each piece? (optional)</label><input data-f="pieceName" placeholder="e.g. crane" value="${esc(draft.pieceName||"")}"></div></div>
+    <div class="mute">For a set, like a crane set of 10, put 10. Production then has a box for every piece.</div>
     <label>Photo</label>${draft.photo?`<img src="${esc(draft.photo)}" alt="" style="max-width:100%;max-height:220px;border-radius:10px;display:block;margin-bottom:6px"><button class="btn sm" data-act="rmphoto">Remove photo</button>`:""}<input type="file" id="photo" accept="image/*">
     <label class="row" style="color:var(--ink);font-size:16px"><input type="checkbox" data-f="active" ${draft.active?"checked":""}> Offer this on new orders</label></div>
     <div class="row" style="margin-bottom:10px"><button class="btn pri" data-act="saveproduct">Save product</button><button class="btn" data-go="products">Cancel</button>${p?'<button class="btn" data-act="delproduct">Delete</button>':""}</div>
@@ -729,7 +750,8 @@ function checklist(o){
   return `<div class="card"><b>Production checklist</b><div class="mute">${done} of ${all} done</div><div class="progress"><i style="width:${done/all*100}%"></i></div>
   <h2>Items to make</h2><button class="tap makebtn ${il?"":"done"}" data-act="makelist"><span class="mk">${il?"✂":"✓"}</span><span style="flex:1"><b>${il?`${ia-il} of ${ia} made`:"Completed"}</b><div class="mute">${il?"Tap to tick off each item as you make it":"All "+ia+" item"+(ia===1?"":"s")+" made · tap to see"}</div></span><span class="mute">›</span></button>
   <h2>Photos</h2>${box("photo","Photos taken and sent to Nadia")}
-  <h2>Envelope</h2>${PACK.filter(p=>p[0]!=="photo").map(([k,t])=>{const extra=k==="env"?(o.address?mailTo(o):(o.recipient||o.customer||"")+"\nNo address on this order yet"):k==="ret"?ret||"Add your return address in Settings":"";return box(k,esc(t)+(extra?`<div class="mute" style="white-space:pre-wrap">${esc(extra)}</div>`:""))}).join("")}</div>`;
+  <h2>Envelope</h2><button class="btn howbtn" data-act="envhow">✉️ Show me where everything goes on the envelope</button>
+  ${PACK.filter(p=>p[0]!=="photo").map(([k,t])=>{const extra=k==="env"?(o.address?mailTo(o):(o.recipient||o.customer||"")+"\nNo address on this order yet"):k==="ret"?ret||"Add your return address in Settings":"";return box(k,esc(t)+(extra?`<div class="addrsmall">${esc(extra)}</div>`:""))+(k==="env"||k==="ret"||k==="stamp"?`<button class="linkbtn" data-act="envhow">👀 Show me where</button>`:"")}).join("")}</div>`;
 }
 function leadCard(l){
   const due=l.follow&&l.follow<=today()&&["New","Contacted"].includes(l.status);
@@ -742,8 +764,11 @@ function makeDialog(o){
   <div class="mute">${o.due?"Due "+day(o.due):"No due date"}${o.contact?" · "+esc(o.contact):""}</div>
   ${o.notes?`<div class="card" style="margin:10px 0;white-space:pre-wrap">${esc(o.notes)}</div>`:""}
   <div class="progress" style="margin:12px 0 4px"><i style="width:${(itemsAll(o)-il)/itemsAll(o)*100}%"></i></div><div class="mute">${il?`${itemsAll(o)-il} of ${itemsAll(o)} made`:"All made! 🎉"}</div>
-  <div style="max-height:58vh;overflow:auto;margin-top:6px">${o.lines.map(l=>`<div class="mkline"><div class="row between"><b>${esc(l.qty)}× ${esc(l.name)}</b><span class="mute">${madeCount(o,l)} of ${units(l).length} made</span></div>${colours(l)}${l.desc?`<div class="mute">${esc(l.desc)}</div>`:""}
-    ${units(l).map((k,i)=>`<label class="check"><input type="checkbox" data-unit="${esc(k)}" data-line="${esc(l.id)}" ${unitDone(o,l,k)?"checked":""}><span class="txt">${esc(l.name)} ${i+1}${units(l).length>1?" of "+units(l).length:""}</span></label>`).join("")}</div>`).join("")}</div>
+  <div style="max-height:58vh;overflow:auto;margin-top:6px">${o.lines.map(l=>`<div class="mkline"><div class="row between"><b>${esc(l.qty)}× ${esc(l.name)}${piecesOf(l)>1?` <span class="mute">(${piecesOf(l)} ${esc(pieceName(l)||"pieces")} each)</span>`:""}</b><span class="mute">${madeCount(o,l)} of ${units(l).length} made</span></div>${colours(l)}${l.desc?`<div class="mute">${esc(l.desc)}</div>`:""}
+    ${units(l).map((k,i)=>{const p=piecesOf(l),q=Math.max(1,+l.qty||1),set=Math.floor(i/p)+1,n=i%p+1,pn=pieceName(l)||"Piece";
+      const head=p>1&&q>1&&n===1?`<div class="sethead">Set ${set} of ${q}</div>`:"";
+      const lab=p>1?`${esc(pn.charAt(0).toUpperCase()+pn.slice(1))} ${n} of ${p}`:`${esc(l.name)} ${i+1}${units(l).length>1?" of "+units(l).length:""}`;
+      return head+`<label class="check"><input type="checkbox" data-unit="${esc(k)}" data-line="${esc(l.id)}" ${unitDone(o,l,k)?"checked":""}><span class="txt">${lab}</span></label>`}).join("")}</div>`).join("")}</div>
   <div class="row" style="margin-top:12px"><button class="btn pri" id="mkdone">Done</button>${il?'<button class="btn sm" id="mkall">Tick all</button>':""}</div>`;
   $("#mkdone").onclick=()=>d.close();
   if($("#mkall"))$("#mkall").onclick=()=>{change(o,"All items made",()=>o.lines.forEach(l=>units(l).forEach(k=>o.checks[k]=true)));makeDialog(o)};
@@ -755,6 +780,45 @@ function prioMove(id,dir){
   p.splice(j,0,p.splice(i,1)[0]);
   p.forEach((o,k)=>{if(o.prio!==k+1){o.prio=k+1;track(o,k===0?"Moved to next up":"Priority order changed")}});
   save();render();
+}
+function envelopeDialog(o){
+  const to=o.address?mailLines(o):[(o.recipient||o.customer||"Their name"),"Street address","CITY PROVINCE  A1A 1A1"];
+  const from=(db.settings.returnAddress||"").split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const ret=from.length?from:["Your name","Your street","CITY PROV  A1A 1A1"];
+  const T=(lines,x,y,size,lh,weight)=>lines.map((l,i)=>`<text x="${x}" y="${y+i*lh}" font-size="${size}" font-weight="${i===0?weight:400}">${esc(l)}</text>`).join("");
+  const toY=142, toX=200;
+  const svg=`<svg viewBox="0 0 520 330" class="envsvg" role="img" aria-label="An addressed envelope">
+    <rect x="10" y="10" width="500" height="260" rx="10" fill="#fffdf6" stroke="#b9a98a" stroke-width="2"/>
+    <rect x="18" y="20" width="160" height="${16+ret.length*15}" rx="6" fill="#e8f3ff" stroke="#3d5a99" stroke-dasharray="5 4"/>
+    <g fill="#22366b" font-family="system-ui,Segoe UI,sans-serif">${T(ret.slice(0,4),26,38,12,15,700)}</g>
+    <rect x="422" y="20" width="76" height="88" rx="4" fill="#fde7ea" stroke="#c8362f" stroke-width="2" stroke-dasharray="6 3"/>
+    <g transform="translate(436 32) scale(.4)">${CRANE.replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")}</g>
+    <text x="460" y="98" font-size="11" text-anchor="middle" fill="#c8362f" font-weight="700" font-family="system-ui,sans-serif">STAMP</text>
+    <rect x="${toX-12}" y="${toY-22}" width="270" height="${18+to.length*22}" rx="8" fill="#fff3d6" stroke="#f4b942" stroke-width="2"/>
+    <g fill="#262a45" font-family="system-ui,Segoe UI,sans-serif">${T(to.slice(0,6),toX,toY,17,22,700)}</g>
+    <g font-family="system-ui,sans-serif" font-size="13" font-weight="700">
+      <circle cx="30" cy="298" r="11" fill="#3d5a99"/><text x="30" y="302.5" text-anchor="middle" fill="#fff">1</text><text x="47" y="303" fill="#3d5a99">Return address</text>
+      <circle cx="185" cy="298" r="11" fill="#c08a00"/><text x="185" y="302.5" text-anchor="middle" fill="#fff">2</text><text x="202" y="303" fill="#8a6200">Their name and address</text>
+      <circle cx="390" cy="298" r="11" fill="#c8362f"/><text x="390" y="302.5" text-anchor="middle" fill="#fff">3</text><text x="407" y="303" fill="#c8362f">Stamp</text>
+    </g>
+    <g font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#fff">
+      <circle cx="186" cy="30" r="11" fill="#3d5a99"/><text x="186" y="34.5" text-anchor="middle">1</text>
+      <circle cx="${toX-12}" cy="${toY-22}" r="11" fill="#c08a00"/><text x="${toX-12}" y="${toY-17.5}" text-anchor="middle">2</text>
+      <circle cx="414" cy="30" r="11" fill="#c8362f"/><text x="414" y="34.5" text-anchor="middle">3</text>
+    </g></svg>`;
+  const d=$("#dlg");
+  d.innerHTML=`<b style="font-size:19px">How to address the envelope</b><div class="mute" style="margin:2px 0 8px">This is the front of the envelope for order #${pad(o.number)}.</div>${svg}
+  <ol class="envsteps">
+   <li><b class="c1">Top left corner:</b> our return address, small. Then the post office can send it back to us if it can’t be delivered.</li>
+   <li><b class="c2">In the middle:</b> their name and address, big and neat, <b>one line at a time</b>, just like the picture:
+     <div class="addrsmall" style="display:block;width:max-content;max-width:100%;margin:6px 0">${to.map(esc).join("<br>")}</div>
+     The last line is the city, the province (2 letters) and the postal code.</li>
+   <li><b class="c3">Top right corner:</b> the stamp.</li>
+  </ol>
+  <div class="mute">Write with a pen or marker that won’t smudge, and keep the bottom of the envelope clear.</div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="envok">Got it</button></div>`;
+  $("#envok").onclick=()=>d.close();
+  if(!d.open)d.showModal();
 }
 function orderList(){
   const q=search.trim().toLowerCase();
@@ -783,6 +847,7 @@ function orderForm(id){
     ${l.pid?"":`<label>What is it? *</label><input data-l="${i}" data-k="name" value="${esc(l.name)}">`}
     <label>Paper colours (tap one or more)</label><div class="colpick">${[...new Set([...db.colours.map(c=>c.name.trim()).filter(Boolean),MULTI,...l.colours.filter(n=>n!==MULTI&&!db.colours.some(c=>c.name.trim()===n))])].map(n=>`<button type="button" class="${l.colours.includes(n)?"on":""}" data-act="togglecol" data-v="${i}" data-col="${esc(n)}">${sw(n)}${esc(n)}</button>`).join("")}</div>
     <label>${l.pid?"Other details":"Details (size, paper)"}</label><input data-l="${i}" data-k="desc" value="${esc(l.desc)}">
+    ${l.pid?"":`<label>Pieces to make for each one</label><input type="number" min="1" max="200" step="1" inputmode="numeric" data-l="${i}" data-k="pieces" value="${esc(l.pieces||1)}">`}
     <div class="two"><div><label>Quantity</label><input type="number" min="1" step="1" inputmode="numeric" data-l="${i}" data-k="qty" value="${esc(l.qty)}"></div><div><label>Price each ($)</label><input type="number" min="0" step="0.01" inputmode="decimal" placeholder="${l.pid?"":"Blank = quote later"}" data-l="${i}" data-k="price" value="${esc(l.price)}"></div></div>
     ${l.pid?"":`<button class="btn sm" style="margin-top:8px" data-act="toproducts" data-v="${i}">Also save to product list</button>`}</div>`).join("")}
   <div class="card"><label style="margin-top:0">Add from product list</label><select id="addprod"><option value="">Choose a product…</option>${prods.map(p=>`<option value="${p.id}">${esc(p.name)} — ${money(p.price)}</option>`).join("")}</select>
@@ -856,6 +921,7 @@ const acts={
   copyorder(){const o=current();copy(`Order #${pad(o.number)} for ${o.customer}\n`+(o.address?`Ship to:\n${mailTo(o)}\n\n`:"")+o.lines.map(l=>`${l.qty} x ${l.name}${colText(l)?" - "+colText(l):""}${l.desc?" ("+l.desc+")":""} - ${l.price===""?"to be quoted":money(lineTotal(l))}`).join("\n")+`\n${shipLabel(o)}: ${money(o.shipping)}\nTotal: ${money(total(o))}`)},
   delorder(){const o=current();ask(`<b>Delete order #${pad(o.number)}?</b><div class="mute">This can’t be undone.</div>`,"Delete",()=>{db.orders=db.orders.filter(x=>x!==o);go("orders")})},
   makelist(){makeDialog(current())},
+  envhow(){envelopeDialog(current())},
   prio(id){
     const o=db.orders.find(x=>x.id===id);if(!o)return;
     if(isPrio(o)){change(o,"Priority removed",()=>{delete o.prio});toast("No longer a priority")}
@@ -962,6 +1028,7 @@ const acts={
     if(!draft.name.trim())return toast("Add a product name.");
     if(draft.price===""||+draft.price<0)return toast("Add a price of 0 or more.");
     draft.price=+draft.price;
+    draft.pieces=Math.min(200,Math.max(1,parseInt(draft.pieces,10)||1));
     let p=db.products.find(x=>x.id===draft.id);
     if(p){Object.assign(p,clone(draft));track(p,"Edited")}else{p=clone(draft);track(p,"Added");db.products.push(p)}
     go("products");toast("Saved");

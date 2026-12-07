@@ -846,10 +846,10 @@ VIEW_NAMES = {"dash", "orders", "leads", "costs", "products", "colours", "ideas"
 TZ_CHOICES = [("America/Vancouver", "Vancouver (Pacific)"), ("America/Edmonton", "Edmonton (Mountain)"),
               ("America/Winnipeg", "Winnipeg (Central)"), ("America/Toronto", "Toronto (Eastern)"),
               ("America/Halifax", "Halifax (Atlantic)"), ("America/St_Johns", "St. John's (Newfoundland)")]
-PACK_LABELS = {"photo": "Photos taken and sent to Nadia", "env": "Recipient name and address written on envelope",
-               "ret": "Return address written on envelope", "card": "Piece of cardboard put in envelope",
+PACK_LABELS = {"photo": "Photos taken and sent to Nadia", "env": "Their name and address written on the front",
+               "ret": "Our return address written in the top left corner", "card": "Piece of cardboard put in envelope",
                "note": "Thank you note put in envelope", "orig": "Origami put in envelope", "seal": "Envelope sealed",
-               "stamp": "Postage stamp attached"}
+               "stamp": "Stamp stuck in the top right corner"}
 
 # (key, label in Settings, on to start [None = depends on role], group)
 NOTIFY_TYPES = [
