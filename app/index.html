@@ -250,6 +250,9 @@ button.tap.orow.prio{border-left:6px solid #f4b942!important;background:#fffaf0}
 .envsteps .c1{color:#3d5a99}.envsteps .c2{color:#8a6200}.envsteps .c3{color:#c8362f}
 .sethead{font-weight:800;color:var(--indigo);margin:10px 0 0 8px;font-size:14px}
 .check .addrsmall{display:block;width:max-content;max-width:100%}
+.notecard{position:relative;background:#fffefa repeating-linear-gradient(#fffefa 0 25px,#cfe0f5 25px 26px);border:1px solid #e3d9c4;border-left:4px solid #f2a7b5;border-radius:6px;padding:0 14px 4px 18px;font-family:"Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE",cursive;font-size:17px;line-height:26px;color:#22366b;box-shadow:0 2px 6px rgba(0,0,0,.08);margin-bottom:8px}
+.notecard .gap{height:26px}.notecrane{position:absolute;right:8px;bottom:6px;width:44px;opacity:.85}.notecrane svg{width:100%;height:auto}
+.notelabel{font-weight:800;font-size:13px;color:var(--mute,#777);text-transform:uppercase;letter-spacing:.05em;margin:6px 0 4px}
 </style>
 </head>
 <body class="phone">
@@ -756,7 +759,7 @@ function checklist(o){
   <h2>Items to make</h2><button class="tap makebtn ${il?"":"done"}" data-act="makelist"><span class="mk">${il?"✂":"✓"}</span><span style="flex:1"><b>${il?`${ia-il} of ${ia} made`:"Completed"}</b><div class="mute">${il?"Tap to tick off each item as you make it":"All "+ia+" item"+(ia===1?"":"s")+" made · tap to see"}</div></span><span class="mute">›</span></button>
   <h2>Photos</h2>${box("photo","Photos taken and sent to Nadia")}
   <h2>Envelope</h2><button class="btn howbtn" data-act="envhow">✉️ Show me where everything goes on the envelope</button>
-  ${PACK.filter(p=>p[0]!=="photo").map(([k,t])=>{const extra=k==="env"?(o.address?mailTo(o):(o.recipient||o.customer||"")+"\nNo address on this order yet"):k==="ret"?(ret?returnLines().join("\n"):"Add your return address in Settings"):"";return box(k,esc(t)+(extra?`<div class="addrsmall">${esc(extra)}</div>`:""))+(k==="env"||k==="ret"||k==="stamp"?`<button class="linkbtn" data-act="envhow">👀 Show me where</button>`:"")}).join("")}</div>`;
+  ${PACK.filter(p=>p[0]!=="photo").map(([k,t])=>{const extra=k==="env"?(o.address?mailTo(o):(o.recipient||o.customer||"")+"\nNo address on this order yet"):k==="ret"?(ret?returnLines().join("\n"):"Add your return address in Settings"):"";return box(k,esc(t)+(extra?`<div class="addrsmall">${esc(extra)}</div>`:""))+(k==="env"||k==="ret"||k==="stamp"?`<button class="linkbtn" data-act="envhow">👀 Show me where</button>`:k==="note"?`<button class="linkbtn" data-act="notehow">👀 Show me what to write</button>`:"")}).join("")}</div>`;
 }
 function leadCard(l){
   const due=l.follow&&l.follow<=today()&&["New","Contacted"].includes(l.status);
@@ -823,6 +826,26 @@ function envelopeDialog(o){
   <div class="mute">Write with a pen or marker that won’t smudge, and keep the bottom of the envelope clear.</div>
   <div class="row" style="margin-top:12px"><button class="btn pri" id="envok">Got it</button></div>`;
   $("#envok").onclick=()=>d.close();
+  if(!d.open)d.showModal();
+}
+/* a sample thank-you note for Ashton to copy in his own handwriting */
+function noteDialog(o){
+  const nm=(o.recipient||o.customer||"").trim().split(/\s+/).filter(Boolean);
+  const first=nm.length?(/^(grandma|grandpa|granny|nana|papa|aunt|auntie|uncle|mr\.?|mrs\.?|ms\.?|miss|dr\.?)$/i.test(nm[0])&&nm[1]?nm[0]+" "+nm[1]:nm[0]):"(their name)";
+  const card=lines=>`<div class="notecard"><div class="notecrane">${CRANE}</div>${lines.map(l=>l?`<div>${esc(l)}</div>`:`<div class="gap"></div>`).join("")}</div>`;
+  const long=["Dear "+first+",","","Thank you for buying my origami! I folded it all by myself. Some of the folds were tricky but I kept trying until it looked just right.","","I hope you like it as much as I liked making it. Thanks for helping my business!","","From,","Ashton"];
+  const short=["Dear "+first+",","","Thank you for buying my origami! I made it myself and I hope you like it.","","From,","Ashton"];
+  const d=$("#dlg");
+  d.innerHTML=`<b style="font-size:19px">What to write in the thank you note</b><div class="mute" style="margin:2px 0 8px">Copy one of these in your own handwriting. It doesn’t have to be exact. Saying it your own way is even better!</div>
+  <div class="notelabel">Big card</div>${card(long)}
+  <div class="notelabel">Small card</div>${card(short)}
+  <ul class="envsteps" style="margin-top:10px">
+   <li>Write the customer’s first name after “Dear”${first!=="(their name)"?` (for this order it’s <b>${esc(first)}</b>)`:""}.</li>
+   <li>Sign your name at the bottom. You can draw a little crane or a smiley face too!</li>
+   <li>Let the ink dry before you fold the note so it doesn’t smudge.</li>
+  </ul>
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="noteok">Got it</button></div>`;
+  $("#noteok").onclick=()=>d.close();
   if(!d.open)d.showModal();
 }
 function orderList(){
@@ -927,6 +950,7 @@ const acts={
   delorder(){const o=current();ask(`<b>Delete order #${pad(o.number)}?</b><div class="mute">This can’t be undone.</div>`,"Delete",()=>{db.orders=db.orders.filter(x=>x!==o);go("orders")})},
   makelist(){makeDialog(current())},
   envhow(){envelopeDialog(current())},
+  notehow(){noteDialog(current())},
   prio(id){
     const o=db.orders.find(x=>x.id===id);if(!o)return;
     if(isPrio(o)){change(o,"Priority removed",()=>{delete o.prio});toast("No longer a priority")}
