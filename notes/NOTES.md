@@ -6,6 +6,10 @@ Open notes are listed first. When a version completes notes, list their ids in a
 For the crane set of 10, in production please have 10 boxes to check off, 1 for each crane.
 _Screen #/order · 2026-12-06 18:03 · Other · Nadia_
 
+## [Open] Idea (mxcktfv3wzdro)
+For recipient address make sure it is formatted right line by line
+_Screen #/order · 2026-12-07 01:13 · Other · Nadia_
+
 ## [Done] Idea (mwz4gkotn4yi5)
 Add a interested customer section so I can keep track of people who have expressed interest.
 _Screen #/dash · 2026-11-27 15:14 · Android · Nadia_
