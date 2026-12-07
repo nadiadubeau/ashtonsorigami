@@ -8,7 +8,7 @@ Standard library only (Python 3.8+). Layout on the server:
   ROOT/data/             store.json, users.json, config.json, state.json (never touched by updates)
 """
 import base64, csv, hashlib, hmac, io, json, os, py_compile, re, secrets, shutil, sys, tempfile
-import threading, time, urllib.error, urllib.parse, urllib.request, zipfile
+import socket, threading, time, urllib.error, urllib.parse, urllib.request, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from http import cookies
 
@@ -113,21 +113,43 @@ def clean_username(u):
 
 
 # ---------------------------------------------------------------- http helpers
+_orig_getaddrinfo = socket.getaddrinfo
+
+
+def _ipv4_getaddrinfo(host, port, family=0, *args, **kw):
+    """The server has no IPv6 internet, so look up IPv4 addresses only (avoids 'Network is unreachable')."""
+    if family in (0, socket.AF_UNSPEC):
+        try:
+            return _orig_getaddrinfo(host, port, socket.AF_INET, *args, **kw)
+        except socket.gaierror:
+            pass
+    return _orig_getaddrinfo(host, port, family, *args, **kw)
+
+
+socket.getaddrinfo = _ipv4_getaddrinfo
+
+
 def http(method, url, headers=None, body=None, timeout=60, raw=False):
     if isinstance(body, (dict, list)):
         body = json.dumps(body).encode()
         headers = dict(headers or {}, **{"Content-Type": "application/json"})
     req = urllib.request.Request(url, data=body, method=method, headers=headers or {})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            data = r.read()
-            return r.status, (data if raw else (json.loads(data) if data.strip() else None))
-    except urllib.error.HTTPError as e:
-        data = e.read()
+    for attempt in range(3):
         try:
-            return e.code, json.loads(data)
-        except Exception:
-            return e.code, data.decode("utf-8", "replace")[:500]
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                data = r.read()
+                return r.status, (data if raw else (json.loads(data) if data.strip() else None))
+        except urllib.error.HTTPError as e:
+            data = e.read()
+            try:
+                return e.code, json.loads(data)
+            except Exception:
+                return e.code, data.decode("utf-8", "replace")[:500]
+        except (urllib.error.URLError, ConnectionError, TimeoutError, socket.timeout):
+            # a short network blip: wait and try again before giving up
+            if attempt == 2:
+                raise
+            time.sleep(3 * (attempt + 1))
 
 
 def vtuple(v):
